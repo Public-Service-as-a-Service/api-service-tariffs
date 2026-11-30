@@ -1,0 +1,33 @@
+{
+	"tariffs": [
+		{
+			"id": "2bb5fe57-44f9-5421-8d18-52ddf0703be1",
+			"name": "A",
+			"published": "2026-11-27T10:30:00+01:00",
+			"validPeriod": {
+				"fromIncluding": "2026-01-01",
+				"toExcluding": "2027-01-01"
+			},
+			"timeZone": "Europe/Stockholm",
+			"companyName": "Sundsvall Elnät AB",
+			"companyOrgNo": "556502-7223",
+			"product": "a",
+			"direction": "consumption"
+		},
+		{
+			"id": "2bb5fe57-44f9-5421-8d18-52ddf0703be1",
+			"name": "B",
+			"published": "2026-11-27T10:30:00+01:00",
+			"validPeriod": {
+				"fromIncluding": "2026-01-01",
+				"toExcluding": "2027-01-01"
+			},
+			"timeZone": "Europe/Stockholm",
+			"companyName": "Sundsvall Elnät AB",
+			"companyOrgNo": "556502-7223",
+			"product": "b",
+			"direction": "consumption"
+		}
+	],
+	"calendarPatterns": []
+}

@@ -1,0 +1,813 @@
+openapi: 3.1.0
+info:
+  title: api-tariffs
+  contact: {}
+  license:
+    name: MIT License
+    url: https://opensource.org/licenses/MIT
+  version: "1.0"
+servers:
+- url: http://localhost:41535
+  description: Generated server url
+tags:
+- name: Information
+  description: Information about the API implementation
+- name: Tariff
+  description: Grid tariff operations
+- name: Price
+  description: Price operations
+paths:
+  /{municipalityId}/tariffs/search:
+    post:
+      tags:
+      - Tariff
+      summary: Search for grid tariffs matching provided search parameters.
+      description: "Not implemented by this server, always responds with 501 Not Implemented."
+      operationId: SearchTariffs
+      parameters:
+      - name: municipalityId
+        in: path
+        description: Municipality id
+        required: true
+        schema:
+          type: string
+        example: 2281
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TariffsSearchRequest"
+      responses:
+        "200":
+          description: Tariffs matching the search criteria and mapping between tariff
+            and search parameters.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TariffsSearchResponse"
+        "501":
+          description: Not Implemented
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+  /{municipalityId}/tariffs:
+    get:
+      tags:
+      - Tariff
+      summary: Get a collection of publicly available tariffs for the DSO without
+        any customer data.
+      operationId: GetTariffs
+      parameters:
+      - name: municipalityId
+        in: path
+        description: Municipality id
+        required: true
+        schema:
+          type: string
+        example: 2281
+      responses:
+        "200":
+          description: All publicly available tariffs without any customer data.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TariffsResponse"
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+  /{municipalityId}/tariffs/{id}:
+    get:
+      tags:
+      - Tariff
+      summary: Get grid tariff for the provided id.
+      operationId: GetTariffById
+      parameters:
+      - name: municipalityId
+        in: path
+        description: Municipality id
+        required: true
+        schema:
+          type: string
+        example: 2281
+      - name: id
+        in: path
+        description: Unique identifier for a tariff
+        required: true
+        schema:
+          type: string
+        example: a8855fe8-775d-5041-beae-5aeb0ddfdd34
+      responses:
+        "200":
+          description: Single grid tariff object.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TariffResponse"
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+  /{municipalityId}/prices:
+    get:
+      tags:
+      - Price
+      summary: Get prices for a price component.
+      description: "Not implemented by this server, always responds with 501 Not Implemented."
+      operationId: GetPrices
+      parameters:
+      - name: municipalityId
+        in: path
+        description: Municipality id
+        required: true
+        schema:
+          type: string
+        example: 2281
+      - name: componentId
+        in: query
+        description: A price component id.
+        required: false
+        schema:
+          type: string
+      - name: product
+        in: query
+        description: The product defined in the parent tariff object of the power
+          price component.
+        required: false
+        schema:
+          type: string
+      - name: date
+        in: query
+        description: Get all defined prices for the given date.
+        required: false
+        schema:
+          type: string
+      - name: fromIncluding
+        in: query
+        description: Get all defined prices from this time and forward.
+        required: false
+        schema:
+          type: string
+      - name: toExcluding
+        in: query
+        description: Get all defined prices up to this time.
+        required: false
+        schema:
+          type: string
+      responses:
+        "501":
+          description: Not Implemented
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+  /{municipalityId}/info:
+    get:
+      tags:
+      - Information
+      summary: Get information about the API implementation.
+      operationId: GetInfo
+      parameters:
+      - name: municipalityId
+        in: path
+        description: Municipality id
+        required: true
+        schema:
+          type: string
+        example: 2281
+      responses:
+        "200":
+          description: Information about the API implementation.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InfoResponse"
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+  /api-docs:
+    get:
+      tags:
+      - API
+      summary: OpenAPI
+      operationId: getApiDocs
+      responses:
+        "200":
+          description: OK
+          content:
+            application/yaml:
+              schema:
+                type: string
+      x-auth-type: None
+      x-throttling-tier: Unlimited
+      x-wso2-mutual-ssl: Optional
+components:
+  schemas:
+    ProblemDetails:
+      type: object
+      description: Error description according to the ProblemDetails format of the
+        Eltariff API specification.
+      properties:
+        status:
+          type: integer
+          format: int32
+          description: HTTP status code of the error.
+          example: 501
+        title:
+          type: string
+          description: "A short, human-readable summary of the problem."
+          example: Not Implemented
+        detail:
+          type: string
+          description: A detailed message explaining the error.
+          example: The request method is not yet implemented on this server.
+        instance:
+          type: string
+          description: The called path.
+          example: /2281/prices
+      required:
+      - status
+      - title
+    TariffsSearchRequest:
+      type: object
+      description: Search parameters.
+      properties:
+        meteringPointIds:
+          type: array
+          items:
+            type: string
+            description: Identifier for a physical metering point (MPID)
+            example: "735999109000000006"
+      required:
+      - meteringPointIds
+    ActivePeriod:
+      type: object
+      description: "A time interval where 'fromIncluding' is included and the interval\
+        \ is up to, but excluding 'toExcluding'."
+      properties:
+        fromIncluding:
+          type: string
+          description: Time in ISO 8601 format without offset.
+          example: 06:00:00
+        toExcluding:
+          type: string
+          description: Time in ISO 8601 format without offset.
+          example: 22:00:00
+        calendarPatternReferences:
+          $ref: "#/components/schemas/CalendarPatternReferences"
+      required:
+      - calendarPatternReferences
+      - fromIncluding
+      - toExcluding
+    CalendarPatternReferences:
+      type: object
+      description: A collection of calendar patterns that defines which days and/or
+        dates to use for an active period.
+      properties:
+        include:
+          type: array
+          description: A list of calendar patterns to be included in the active period.
+          items:
+            type: string
+        exclude:
+          type: array
+          description: A list of calendar patterns to be excluded from an active period.
+          items:
+            type: string
+    DateInterval:
+      type: object
+      description: "A date only interval where 'fromIncluding' is included and the\
+        \ interval is up until, but excluding, 'toExcluding'."
+      properties:
+        fromIncluding:
+          type: string
+          format: date
+          description: Date in ISO 8601 format.
+          example: 2026-01-01
+        toExcluding:
+          type: string
+          format: date
+          description: Date in ISO 8601 format.
+          example: 2027-01-01
+      required:
+      - fromIncluding
+      - toExcluding
+    EnergyPrice:
+      type: object
+      description: Prices and information for the energy price component of the tariff.
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 216783ff-5dda-4c38-b491-d6f0fcee9a9b
+        name:
+          type: string
+          description: A short human readable name.
+        description:
+          type: string
+          description: A longer explanatory text.
+        costFunction:
+          type: string
+          description: A pseudo code function that describes how to calculate the
+            cost for a set of price components.
+          example: sum(energy(c)*price(c))
+        components:
+          type: array
+          items:
+            $ref: "#/components/schemas/EnergyPriceComponent"
+      required:
+      - components
+      - costFunction
+      - id
+      - name
+    EnergyPriceComponent:
+      type: object
+      description: A time period in which energy price details are defined.
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 216783ff-5dda-4c38-b491-d6f0fcee9a9b
+        name:
+          type: string
+          example: Elöverföring
+        description:
+          type: string
+        type:
+          type: string
+          description: fixed|spot
+          example: fixed
+        reference:
+          type: string
+          description: Reference to be used to identify this price component in the
+            cost function.
+          example: main
+        validPeriod:
+          $ref: "#/components/schemas/DateInterval"
+        price:
+          $ref: "#/components/schemas/Price"
+        unit:
+          type: string
+          description: Unit of energy measurement for the price rate.
+          example: kWh
+        spotPriceSettings:
+          $ref: "#/components/schemas/SpotPriceSettings"
+        recurringPeriods:
+          type: array
+          items:
+            $ref: "#/components/schemas/RecurringPeriod"
+      required:
+      - id
+      - name
+      - reference
+      - type
+      - unit
+      - validPeriod
+    FixedPrice:
+      type: object
+      description: Prices and information for the fixed price component of the tariff.
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 216783ff-5dda-4c38-b491-d6f0fcee9a9b
+        name:
+          type: string
+          description: A short human readable name.
+        description:
+          type: string
+          description: A longer explanatory text.
+        costFunction:
+          type: string
+          description: A pseudo code function that describes how to calculate the
+            cost for a set of price components.
+          example: sum(price(c))
+        components:
+          type: array
+          items:
+            $ref: "#/components/schemas/FixedPriceComponent"
+      required:
+      - components
+      - costFunction
+      - id
+      - name
+    FixedPriceComponent:
+      type: object
+      description: A time period in which fixed price details are defined.
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 216783ff-5dda-4c38-b491-d6f0fcee9a9b
+        name:
+          type: string
+          example: Fast avgift 2026
+        description:
+          type: string
+        type:
+          type: string
+          description: Publicly available price or customer specific (public|specific).
+          example: public
+        reference:
+          type: string
+          description: Reference to be used to identify this price component in the
+            cost function.
+          example: main
+        validPeriod:
+          $ref: "#/components/schemas/DateInterval"
+        price:
+          $ref: "#/components/schemas/Price"
+        pricedPeriod:
+          type: string
+          format: duration
+          example: P1Y
+      required:
+      - id
+      - name
+      - price
+      - pricedPeriod
+      - reference
+      - type
+      - validPeriod
+    PeakIdentificationSettings:
+      type: object
+      description: Settings that defines how to identify a power peak during a peak
+        reset period.
+      properties:
+        peakFunction:
+          type: string
+          description: A pseudo code function that describes how to identify a power
+            peak for one power price component.
+          example: peak(main)
+        peakResetPeriod:
+          type: string
+          format: duration
+          description: The period over which power peaks are collected and billed.
+          example: P1M
+        peakSelectionPeriod:
+          type: string
+          format: duration
+          description: The period within which a single peak is identified.
+          example: P1M
+        peakDuration:
+          type: string
+          format: duration
+          description: The length of one peak.
+          example: PT1H
+        numberOfPeaksForAverageCalculation:
+          type: integer
+          format: int32
+          description: The number of highest peaks within the peakResetPeriod that
+            are averaged to give the peak used for billing.
+          example: 1
+      required:
+      - numberOfPeaksForAverageCalculation
+      - peakDuration
+      - peakFunction
+      - peakResetPeriod
+      - peakSelectionPeriod
+    PowerPrice:
+      type: object
+      description: Prices with parameters that defines power peak identification and
+        price calculation for the power component of the tariff.
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 216783ff-5dda-4c38-b491-d6f0fcee9a9b
+        name:
+          type: string
+          description: A short human readable name.
+        description:
+          type: string
+          description: A longer explanatory text.
+        costFunction:
+          type: string
+          description: A pseudo code function that describes how to calculate the
+            cost for a set of price components.
+          example: sum(peak(c)*price(c))
+        components:
+          type: array
+          items:
+            $ref: "#/components/schemas/PowerPriceComponent"
+      required:
+      - components
+      - costFunction
+      - id
+      - name
+    PowerPriceComponent:
+      type: object
+      description: A time period in which power price details are defined.
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 216783ff-5dda-4c38-b491-d6f0fcee9a9b
+        name:
+          type: string
+          example: Aktiv effekt 2026
+        description:
+          type: string
+        type:
+          type: string
+          description: peak|dynamic
+          example: peak
+        reference:
+          type: string
+          description: Reference to be used to identify this price component in the
+            cost function.
+          example: main
+        validPeriod:
+          $ref: "#/components/schemas/DateInterval"
+        price:
+          $ref: "#/components/schemas/Price"
+        unit:
+          type: string
+          description: Unit for the power price rate.
+          example: kW
+        url:
+          type: string
+          description: Root relative or absolute path to the prices endpoint.
+          example: /prices?product=HOUR_63A_HOUSE
+        peakIdentificationSettings:
+          $ref: "#/components/schemas/PeakIdentificationSettings"
+        recurringPeriods:
+          type: array
+          items:
+            $ref: "#/components/schemas/RecurringPeriod"
+      required:
+      - id
+      - name
+      - reference
+      - type
+      - validPeriod
+    Price:
+      type: object
+      description: "Price, VAT and currency."
+      properties:
+        priceExVat:
+          type: number
+          format: decimal
+          example: 171.32
+        priceIncVat:
+          type: number
+          format: decimal
+          example: 214.15
+        currency:
+          type: string
+          description: The currency for all related prices.
+          example: SEK
+      required:
+      - currency
+      - priceExVat
+    RecurringPeriod:
+      type: object
+      description: A short period of time that recurs several times during a season
+        or other long time period.
+      properties:
+        reference:
+          type: string
+          description: Reference to be used to identify this recurring period in a
+            function.
+          example: high
+        frequency:
+          type: string
+          format: duration
+          description: A time duration in ISO 8601 duration format.
+          example: P1D
+        activePeriods:
+          type: array
+          items:
+            $ref: "#/components/schemas/ActivePeriod"
+      required:
+      - activePeriods
+      - frequency
+      - reference
+    SpotPriceSettings:
+      type: object
+      description: Settings for a spot price relative pricing component.
+      properties:
+        multiplier:
+          type: number
+          description: A number used to multiply the electricity markets spot price
+            to get a price for this price component.
+          example: 1.25
+        currency:
+          type: string
+          description: The currency for all related prices.
+          example: SEK
+      required:
+      - currency
+      - multiplier
+    Tariff:
+      type: object
+      description: Information about the tariff that are static and does not change
+        during at least a month.
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 216783ff-5dda-4c38-b491-d6f0fcee9a9b
+        name:
+          type: string
+          description: Descriptive short name of the grid tariff.
+          example: Säkringsabonnemang 16 A
+        description:
+          type: string
+          description: Detailed description of the grid tariff.
+        published:
+          type: string
+          format: date-time
+          description: Date-time in ISO 8601 / RFC 3339 style with required numeric
+            offset.
+          example: 2026-11-27T10:30:00+01:00
+        validPeriod:
+          $ref: "#/components/schemas/DateInterval"
+        timeZone:
+          type: string
+          description: Time zone as described in the IANA Time Zone Database.
+          example: Europe/Stockholm
+        companyName:
+          type: string
+          description: Name of the grid company.
+          example: Sundsvall Elnät AB
+        companyOrgNo:
+          type: string
+          description: Organization number and unique identifier of the grid company.
+          example: 556502-7223
+        product:
+          type: string
+          description: A persistent and unique (on company level) reference to identify
+            a given product during its entire lifecycle.
+          example: natavgift.sakring.16
+        direction:
+          type: string
+          description: Indicates if this is a tariff for consumption or production.
+          enum:
+          - consumption
+          - production
+          example: consumption
+        billingPeriod:
+          type: string
+          format: duration
+          description: "Informational only: the period between invoices, if it is\
+            \ fixed for the tariff."
+          example: P1M
+        fixedPrice:
+          $ref: "#/components/schemas/FixedPrice"
+        energyPrice:
+          $ref: "#/components/schemas/EnergyPrice"
+        powerPrice:
+          $ref: "#/components/schemas/PowerPrice"
+      required:
+      - companyName
+      - companyOrgNo
+      - direction
+      - id
+      - name
+      - product
+      - published
+      - timeZone
+      - validPeriod
+    TariffMapping:
+      type: object
+      description: Mapping between a tariff and metering point ids.
+      properties:
+        tariffId:
+          type: string
+          format: uuid
+        meteringPointIds:
+          type: array
+          items:
+            type: string
+      required:
+      - meteringPointIds
+      - tariffId
+    TariffsSearchResponse:
+      type: object
+      description: Tariffs matching the search criteria and mapping between tariff
+        and search parameters.
+      properties:
+        tariffs:
+          type: array
+          items:
+            $ref: "#/components/schemas/Tariff"
+        mappings:
+          type: array
+          items:
+            $ref: "#/components/schemas/TariffMapping"
+      required:
+      - mappings
+      - tariffs
+    CalendarPattern:
+      type: object
+      description: A pattern of calendar events.
+      properties:
+        reference:
+          type: string
+          description: Reference to be used to identify this CalendarPattern from
+            an ActivePeriod object.
+          example: weekdays
+        frequency:
+          type: string
+          format: duration
+          description: A time duration in ISO 8601 duration format.
+          example: P1W
+        days:
+          type: array
+          description: Days in the pattern (1 = Monday ... 7 = Sunday for a weekly
+            frequency).
+          items:
+            type: integer
+            format: int32
+        dates:
+          type: array
+          description: "Dates in the pattern, in ISO 8601 format."
+          items:
+            type: string
+      required:
+      - frequency
+      - reference
+    TariffsResponse:
+      type: object
+      description: All publicly available tariffs without any customer data.
+      properties:
+        tariffs:
+          type: array
+          items:
+            $ref: "#/components/schemas/Tariff"
+        calendarPatterns:
+          type: array
+          items:
+            $ref: "#/components/schemas/CalendarPattern"
+      required:
+      - calendarPatterns
+      - tariffs
+    TariffResponse:
+      type: object
+      description: Single grid tariff object.
+      properties:
+        tariff:
+          $ref: "#/components/schemas/Tariff"
+        calendarPatterns:
+          type: array
+          items:
+            $ref: "#/components/schemas/CalendarPattern"
+      required:
+      - calendarPatterns
+      - tariff
+    InfoResponse:
+      type: object
+      description: Information about the API implementation.
+      properties:
+        name:
+          type: string
+          description: Name of the implemented API.
+          example: Grid Tariff API
+        apiVersion:
+          type: string
+          description: Version of the implemented API specification.
+          example: 0.4.0
+        implementationVersion:
+          type: string
+          description: Version of the implementation.
+          example: 0.4.0-r1
+        tariffDataLastUpdated:
+          type: string
+          format: date-time
+          description: Timestamp that defines when the tariff data in /tariffs was
+            last updated.
+          example: 2026-11-27T10:30:00+01:00
+        operator:
+          type: string
+          description: Name of the company or organization operating this server.
+          example: Sundsvall Elnät AB
+        timeZone:
+          type: string
+          description: Time zone as described in the IANA Time Zone Database.
+          example: Europe/Stockholm
+        identityProviderUrl:
+          type: string
+          description: URL to the identity provider server which provides access tokens.
+      required:
+      - apiVersion
+      - implementationVersion
+      - name
+      - operator
+      - tariffDataLastUpdated
+      - timeZone
+  securitySchemes: {}
