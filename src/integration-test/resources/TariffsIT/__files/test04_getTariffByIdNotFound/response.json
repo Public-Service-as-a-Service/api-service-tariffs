@@ -1,0 +1,6 @@
+{
+	"status": 404,
+	"title": "Not Found",
+	"detail": "No tariff with id '00000000-0000-0000-0000-000000000000' could be found.",
+	"instance": "/2281/tariffs/00000000-0000-0000-0000-000000000000"
+}

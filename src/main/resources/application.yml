@@ -1,0 +1,16 @@
+logging:
+  level:
+    root: INFO
+openapi:
+  name: ${spring.application.name}
+  title: ${spring.application.name}
+  version: '@project.version@'
+spring:
+  application:
+    name: api-tariffs
+springdoc:
+  swagger-ui:
+    operationsSorter: method
+tariff-data:
+  info-location: classpath:data/info.json
+  tariffs-location: classpath:data/tariffs.json

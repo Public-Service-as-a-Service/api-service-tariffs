@@ -1,0 +1,187 @@
+{
+	"tariff": {
+		"id": "a8855fe8-775d-5041-beae-5aeb0ddfdd34",
+		"name": "Säkringsabonnemang 16 A",
+		"description": "Säkringsabonnemang för privatpersoner och näringsverksamhet. Ingen effektavgift.",
+		"published": "2026-11-27T10:30:00+01:00",
+		"validPeriod": {
+			"fromIncluding": "2026-01-01",
+			"toExcluding": "2028-01-01"
+		},
+		"timeZone": "Europe/Stockholm",
+		"companyName": "Sundsvall Elnät AB",
+		"companyOrgNo": "556502-7223",
+		"product": "natavgift.sakring.16",
+		"direction": "consumption",
+		"billingPeriod": "P1M",
+		"fixedPrice": {
+			"id": "81a9fd8c-b033-531b-8a58-0e92db1f9092",
+			"name": "Fasta avgifter",
+			"costFunction": "sum(price(c))",
+			"components": [
+				{
+					"id": "761c00a9-cca1-51c3-8831-7e68e1a03f16",
+					"name": "Fast avgift 2026",
+					"description": "Publicerat belopp 4151 kr/år exkl. moms. Beloppet inkl. moms är beräknat.",
+					"type": "public",
+					"reference": "main",
+					"validPeriod": {
+						"fromIncluding": "2026-01-01",
+						"toExcluding": "2027-01-01"
+					},
+					"price": {
+						"priceExVat": 4151,
+						"priceIncVat": 5188.75,
+						"currency": "SEK"
+					},
+					"pricedPeriod": "P1Y"
+				},
+				{
+					"id": "f12678eb-37b3-5c01-bca5-8e0ebc54d29a",
+					"name": "Fast avgift 2027",
+					"description": "Publicerat belopp 5514 kr/år inkl. moms. Beloppet exkl. moms är beräknat.",
+					"type": "public",
+					"reference": "main",
+					"validPeriod": {
+						"fromIncluding": "2027-01-01",
+						"toExcluding": "2028-01-01"
+					},
+					"price": {
+						"priceExVat": 4411.2,
+						"priceIncVat": 5514,
+						"currency": "SEK"
+					},
+					"pricedPeriod": "P1Y"
+				},
+				{
+					"id": "a37c41d8-4eb0-53c0-956d-7694c15b074f",
+					"name": "Elberedskapsavgift",
+					"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+					"type": "public",
+					"reference": "elberedskapsavgift",
+					"validPeriod": {
+						"fromIncluding": "2026-01-01",
+						"toExcluding": "2028-01-01"
+					},
+					"price": {
+						"priceExVat": 120,
+						"priceIncVat": 150,
+						"currency": "SEK"
+					},
+					"pricedPeriod": "P1Y"
+				},
+				{
+					"id": "81b01eb5-9412-575b-a093-159f9a11aba2",
+					"name": "Elsäkerhetsavgift",
+					"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+					"type": "public",
+					"reference": "elsakerhetsavgift",
+					"validPeriod": {
+						"fromIncluding": "2026-01-01",
+						"toExcluding": "2028-01-01"
+					},
+					"price": {
+						"priceExVat": 15.54,
+						"priceIncVat": 19.425,
+						"currency": "SEK"
+					},
+					"pricedPeriod": "P1Y"
+				},
+				{
+					"id": "1494f9c0-388a-53b4-9adb-bd728b3b84b5",
+					"name": "Nätövervakningsavgift",
+					"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+					"type": "public",
+					"reference": "natovervakningsavgift",
+					"validPeriod": {
+						"fromIncluding": "2026-01-01",
+						"toExcluding": "2028-01-01"
+					},
+					"price": {
+						"priceExVat": 4.35,
+						"priceIncVat": 5.4375,
+						"currency": "SEK"
+					},
+					"pricedPeriod": "P1Y"
+				}
+			]
+		},
+		"energyPrice": {
+			"id": "53b52817-baa3-5161-8b03-45b9c1800126",
+			"name": "Elöverföring och energiskatt",
+			"costFunction": "sum(energy(c)*price(c))",
+			"components": [
+				{
+					"id": "52fe913f-3fc1-5a80-8808-1fe30d5bcb35",
+					"name": "Elöverföring",
+					"description": "Elöverföring 21,1 öre/kWh exkl. moms.",
+					"type": "fixed",
+					"reference": "main",
+					"validPeriod": {
+						"fromIncluding": "2026-01-01",
+						"toExcluding": "2028-01-01"
+					},
+					"price": {
+						"priceExVat": 0.211,
+						"priceIncVat": 0.26375,
+						"currency": "SEK"
+					},
+					"unit": "kWh"
+				},
+				{
+					"id": "821e0b69-5b41-54ae-b974-2a1dcbbf3c2e",
+					"name": "Energiskatt 2026",
+					"description": "Energiskatt 36,00 öre/kWh exkl. moms.",
+					"type": "fixed",
+					"reference": "tax",
+					"validPeriod": {
+						"fromIncluding": "2026-01-01",
+						"toExcluding": "2027-01-01"
+					},
+					"price": {
+						"priceExVat": 0.36,
+						"priceIncVat": 0.45,
+						"currency": "SEK"
+					},
+					"unit": "kWh"
+				},
+				{
+					"id": "f9ba124b-ada0-5248-ab72-9caba6223981",
+					"name": "Energiskatt 2027",
+					"description": "Energiskatt 36,20 öre/kWh exkl. moms.",
+					"type": "fixed",
+					"reference": "tax",
+					"validPeriod": {
+						"fromIncluding": "2027-01-01",
+						"toExcluding": "2028-01-01"
+					},
+					"price": {
+						"priceExVat": 0.362,
+						"priceIncVat": 0.4525,
+						"currency": "SEK"
+					},
+					"unit": "kWh"
+				}
+			]
+		},
+		"powerPrice": {
+			"id": "0fa38654-ee88-52e9-9ab6-cc9a98d5e7e8",
+			"name": "Effektavgift",
+			"costFunction": "sum(peak(c)*price(c))",
+			"components": []
+		}
+	},
+	"calendarPatterns": [
+		{
+			"reference": "mandag-fredag",
+			"frequency": "P1W",
+			"days": [
+				1,
+				2,
+				3,
+				4,
+				5
+			]
+		}
+	]
+}
