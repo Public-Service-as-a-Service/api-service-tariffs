@@ -78,7 +78,7 @@ Responses carry `Access-Control-Allow-Origin: *` (for browser based clients) and
 ```bash
 curl http://localhost:8080/2281/info
 curl http://localhost:8080/2281/tariffs
-curl http://localhost:8080/2281/tariffs/a8855fe8-775d-5041-beae-5aeb0ddfdd34
+curl http://localhost:8080/2281/tariffs/90ca9717-5c08-52ee-988f-65a225067623
 curl -i -X POST -H "Content-Type: application/json" -d '{"meteringPointIds":["735999109000000006"]}' http://localhost:8080/2281/tariffs/search
 curl -i http://localhost:8080/2281/prices
 ```

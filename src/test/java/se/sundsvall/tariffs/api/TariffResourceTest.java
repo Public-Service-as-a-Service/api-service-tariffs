@@ -34,7 +34,7 @@ import static org.springframework.http.MediaType.APPLICATION_JSON;
 class TariffResourceTest {
 
 	private static final String BASE_PATH = "/2281";
-	private static final String TARIFF_ID = "a8855fe8-775d-5041-beae-5aeb0ddfdd34";
+	private static final String TARIFF_ID = "90ca9717-5c08-52ee-988f-65a225067623";
 
 	@MockitoBean
 	private TariffService tariffServiceMock;

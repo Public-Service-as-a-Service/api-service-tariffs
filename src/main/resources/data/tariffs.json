@@ -1,9 +1,9 @@
 {
 	"tariffs": [
 		{
-			"id": "2bb5fe57-44f9-5421-8d18-52ddf0703be1",
+			"id": "064301ea-da23-55e7-b879-3a00cd02c54f",
 			"name": "Säkringsabonnemang lägenhet 16 A",
-			"description": "Säkringsabonnemang endast för lägenheter i flerfamiljshus där abonnemanget finns på en gemensam servisledning med minst tre aktiva elnätsavtal. Ingen effektavgift.",
+			"description": "Säkringsabonnemang lägenhet 16 A för privatpersoner och näringsverksamhet. Fast avgift efter mätarsäkring och elöverföring per kWh med samma pris alla tider. Ingen effektavgift. Tariffen gäller endast lägenheter i flerfamiljshus där abonnemanget finns på en gemensam servisledning med minst tre aktiva elnätsavtal, även lägenheter med enfasanslutning på 25 A. Myndighetsavgifterna (elberedskapsavgift, elsäkerhetsavgift och nätövervakningsavgift) ingår inte i den fasta avgiften och ligger som egna komponenter. Priserna är de som Sundsvall Elnät publicerar: priser till och med 2026-12-31 och priser från 2027-01-01. Slutdatumet 2028-01-01 är tekniskt; 2027 års priser gäller tills vidare.",
 			"published": "2026-11-27T10:30:00+01:00",
 			"validPeriod": {
 				"fromIncluding": "2026-01-01",
@@ -12,18 +12,19 @@
 			"timeZone": "Europe/Stockholm",
 			"companyName": "Sundsvall Elnät AB",
 			"companyOrgNo": "556502-7223",
-			"product": "natavgift.sakring.lgh16",
+			"product": "natavgift.sakring.16a-lagenhet",
 			"direction": "consumption",
 			"billingPeriod": "P1M",
 			"fixedPrice": {
-				"id": "c012a112-7981-5c7f-b6d1-e91bc2b8de15",
-				"name": "Fasta avgifter",
+				"id": "c37c7489-5254-5914-8d72-1f2f04a354a2",
+				"name": "Fast avgift och myndighetsavgifter",
+				"description": "Säkringsabonnemang lägenhet 16 A: fast avgift per år, 1 522 kr exkl. moms 2026 och 2 034 kr inkl. moms 2027, samt tre myndighetsavgifter per år.",
 				"costFunction": "sum(price(c))",
 				"components": [
 					{
-						"id": "e7193c55-3de5-54d9-aa23-f1667ba0ce30",
+						"id": "7d14351a-718c-5a1b-9fd3-e61d3fbe17cf",
 						"name": "Fast avgift 2026",
-						"description": "Publicerat belopp 1522 kr/år exkl. moms. Beloppet inkl. moms är beräknat.",
+						"description": "Fast avgift 1 522 kr/år exkl. moms (1 902,50 kr/år inkl. moms), gäller 2026-01-01 till 2027-01-01 (till men inte med). Sidan för privatpersoner anger 1 903 kr/år inkl. moms, avrundat till hela kronor.",
 						"type": "public",
 						"reference": "main",
 						"validPeriod": {
@@ -38,9 +39,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "ada55646-784e-5c6f-9380-ec877366609d",
+						"id": "c31bf6f8-ce68-5974-93bb-b6daf48ca279",
 						"name": "Fast avgift 2027",
-						"description": "Publicerat belopp 2034 kr/år inkl. moms. Beloppet exkl. moms är beräknat.",
+						"description": "Fast avgift 2 034 kr/år inkl. moms (1 627,20 kr/år exkl. moms), gäller 2027-01-01 till 2028-01-01 (till men inte med). Beloppet inkl. moms är det som sidan för privatpersoner anger. Priset exkl. moms för näringsverksamhet 2027 var inte publicerat när filen skapades och är här beräknat som beloppet inkl. moms delat med 1,25.",
 						"type": "public",
 						"reference": "main",
 						"validPeriod": {
@@ -55,9 +56,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "09f9ee1b-f7d5-5e10-a8ec-70c323b8ad60",
+						"id": "f74ac8a4-33c7-59b3-98b9-f555596ca6bb",
 						"name": "Elberedskapsavgift",
-						"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+						"description": "Elberedskapsavgift 120 kr/år exkl. moms (150 kr/år inkl. moms). Myndighetsavgift som betalas en gång per år och faktureras på fakturan som avser januari. Sidan för privatpersoner anger 150,00 kr/år inkl. moms. Prissidan anger beloppet utan årtal; i filen gäller det hela perioden.",
 						"type": "public",
 						"reference": "elberedskapsavgift",
 						"validPeriod": {
@@ -72,9 +73,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "21124a78-2211-5047-9a56-c81ab445d8af",
+						"id": "fbc53aa8-57c5-5c7f-8826-b0858cdd9d51",
 						"name": "Elsäkerhetsavgift",
-						"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+						"description": "Elsäkerhetsavgift 15,54 kr/år exkl. moms (19,425 kr/år inkl. moms). Myndighetsavgift som betalas en gång per år och faktureras på fakturan som avser januari. Sidan för privatpersoner anger 19,42 kr/år inkl. moms. Prissidan anger beloppet utan årtal; i filen gäller det hela perioden.",
 						"type": "public",
 						"reference": "elsakerhetsavgift",
 						"validPeriod": {
@@ -89,9 +90,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "5c0e80de-d78f-5d1c-8f24-9d369f50f2a4",
+						"id": "13da2bdc-5c2a-5b02-b972-d09a1e5b1963",
 						"name": "Nätövervakningsavgift",
-						"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+						"description": "Nätövervakningsavgift 4,35 kr/år exkl. moms (5,4375 kr/år inkl. moms). Myndighetsavgift som betalas en gång per år och faktureras på fakturan som avser januari. Sidan för privatpersoner anger 5,44 kr/år inkl. moms. Prissidan anger beloppet utan årtal; i filen gäller det hela perioden.",
 						"type": "public",
 						"reference": "natovervakningsavgift",
 						"validPeriod": {
@@ -108,14 +109,15 @@
 				]
 			},
 			"energyPrice": {
-				"id": "bca39163-4958-51d0-a4e0-4bb137a6ce7a",
+				"id": "7a599106-18a6-5131-84bf-575d77c5e03a",
 				"name": "Elöverföring och energiskatt",
+				"description": "Elöverföring 28,9 öre/kWh exkl. moms, samma pris alla tider och oförändrat mellan 2026 och 2027. Energiskatt tillkommer som egna komponenter.",
 				"costFunction": "sum(energy(c)*price(c))",
 				"components": [
 					{
-						"id": "46ae1be2-dfe9-593b-b504-017b40fee684",
+						"id": "c7250b33-0607-52c5-9258-3f7610154d48",
 						"name": "Elöverföring",
-						"description": "Elöverföring 28,9 öre/kWh exkl. moms.",
+						"description": "Elöverföring 28,9 öre/kWh exkl. moms (36,125 öre/kWh inkl. moms), samma pris alla tider. Sidan för privatpersoner anger 36,1 öre/kWh inkl. moms, både till och med 2026-12-31 och från 2027-01-01. Priset exkl. moms är det som sidan för näringsverksamhet anger för 2026; för 2027 är det inte publicerat och antas oförändrat, eftersom priset inkl. moms är oförändrat. Gäller 2026-01-01 till 2028-01-01 (till men inte med).",
 						"type": "fixed",
 						"reference": "main",
 						"validPeriod": {
@@ -130,9 +132,9 @@
 						"unit": "kWh"
 					},
 					{
-						"id": "96a872d5-3c18-521b-81cb-af798e9b5495",
+						"id": "69a557d0-683f-5b0a-ae1f-00e9d35f65e9",
 						"name": "Energiskatt 2026",
-						"description": "Energiskatt 36,00 öre/kWh exkl. moms.",
+						"description": "Statlig energiskatt på el 2026: 36,00 öre/kWh exkl. moms (45,00 öre/kWh inkl. moms), enligt Sundsvall Elnäts prissidor. Skatten fastställs av riksdagen och faktureras av elnätsföretaget; den ingår inte i Sundsvall Elnäts egna avgifter.",
 						"type": "fixed",
 						"reference": "tax",
 						"validPeriod": {
@@ -147,9 +149,9 @@
 						"unit": "kWh"
 					},
 					{
-						"id": "33572491-69e5-5a4c-8bdd-9abe65786292",
+						"id": "a5ed3391-1288-5adc-81d3-d85bec237fa8",
 						"name": "Energiskatt 2027",
-						"description": "Energiskatt 36,20 öre/kWh exkl. moms.",
+						"description": "Statlig energiskatt på el 2027: 36,20 öre/kWh exkl. moms (45,25 öre/kWh inkl. moms), enligt Sundsvall Elnäts prissidor. Skatten fastställs av riksdagen och faktureras av elnätsföretaget; den ingår inte i Sundsvall Elnäts egna avgifter.",
 						"type": "fixed",
 						"reference": "tax",
 						"validPeriod": {
@@ -166,16 +168,17 @@
 				]
 			},
 			"powerPrice": {
-				"id": "bd1fecc5-8f8c-50d8-8eea-7e3cd83c9a47",
+				"id": "4adba699-3a8b-5c7b-b87a-a5e78dfe3f99",
 				"name": "Effektavgift",
-				"costFunction": "sum(peak(c)*price(c))",
+				"description": "Sundsvall Elnät tar inte ut någon effektavgift för säkringsabonnemang.",
+				"costFunction": "0",
 				"components": []
 			}
 		},
 		{
-			"id": "a8855fe8-775d-5041-beae-5aeb0ddfdd34",
+			"id": "90ca9717-5c08-52ee-988f-65a225067623",
 			"name": "Säkringsabonnemang 16 A",
-			"description": "Säkringsabonnemang för privatpersoner och näringsverksamhet. Ingen effektavgift.",
+			"description": "Säkringsabonnemang 16 A för privatpersoner och näringsverksamhet. Fast avgift efter mätarsäkring och elöverföring per kWh med samma pris alla tider. Ingen effektavgift. Myndighetsavgifterna (elberedskapsavgift, elsäkerhetsavgift och nätövervakningsavgift) ingår inte i den fasta avgiften och ligger som egna komponenter. Priserna är de som Sundsvall Elnät publicerar: priser till och med 2026-12-31 och priser från 2027-01-01. Slutdatumet 2028-01-01 är tekniskt; 2027 års priser gäller tills vidare.",
 			"published": "2026-11-27T10:30:00+01:00",
 			"validPeriod": {
 				"fromIncluding": "2026-01-01",
@@ -184,18 +187,19 @@
 			"timeZone": "Europe/Stockholm",
 			"companyName": "Sundsvall Elnät AB",
 			"companyOrgNo": "556502-7223",
-			"product": "natavgift.sakring.16",
+			"product": "natavgift.sakring.16a",
 			"direction": "consumption",
 			"billingPeriod": "P1M",
 			"fixedPrice": {
-				"id": "81a9fd8c-b033-531b-8a58-0e92db1f9092",
-				"name": "Fasta avgifter",
+				"id": "9c7009cd-5157-5d5b-8869-ab971dd514df",
+				"name": "Fast avgift och myndighetsavgifter",
+				"description": "Säkringsabonnemang 16 A: fast avgift per år, 4 151 kr exkl. moms 2026 och 5 514 kr inkl. moms 2027, samt tre myndighetsavgifter per år.",
 				"costFunction": "sum(price(c))",
 				"components": [
 					{
-						"id": "761c00a9-cca1-51c3-8831-7e68e1a03f16",
+						"id": "b1649bc3-0552-51a0-9ab1-9d3f64583cd9",
 						"name": "Fast avgift 2026",
-						"description": "Publicerat belopp 4151 kr/år exkl. moms. Beloppet inkl. moms är beräknat.",
+						"description": "Fast avgift 4 151 kr/år exkl. moms (5 188,75 kr/år inkl. moms), gäller 2026-01-01 till 2027-01-01 (till men inte med). Sidan för privatpersoner anger 5 189 kr/år inkl. moms, avrundat till hela kronor.",
 						"type": "public",
 						"reference": "main",
 						"validPeriod": {
@@ -210,9 +214,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "f12678eb-37b3-5c01-bca5-8e0ebc54d29a",
+						"id": "36c48755-6a6a-5259-bc23-00c31cdf98f1",
 						"name": "Fast avgift 2027",
-						"description": "Publicerat belopp 5514 kr/år inkl. moms. Beloppet exkl. moms är beräknat.",
+						"description": "Fast avgift 5 514 kr/år inkl. moms (4 411,20 kr/år exkl. moms), gäller 2027-01-01 till 2028-01-01 (till men inte med). Beloppet inkl. moms är det som sidan för privatpersoner anger. Priset exkl. moms för näringsverksamhet 2027 var inte publicerat när filen skapades och är här beräknat som beloppet inkl. moms delat med 1,25.",
 						"type": "public",
 						"reference": "main",
 						"validPeriod": {
@@ -227,9 +231,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "a37c41d8-4eb0-53c0-956d-7694c15b074f",
+						"id": "547e05c5-2904-5ea4-8e6f-5b6b3b101274",
 						"name": "Elberedskapsavgift",
-						"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+						"description": "Elberedskapsavgift 120 kr/år exkl. moms (150 kr/år inkl. moms). Myndighetsavgift som betalas en gång per år och faktureras på fakturan som avser januari. Sidan för privatpersoner anger 150,00 kr/år inkl. moms. Prissidan anger beloppet utan årtal; i filen gäller det hela perioden.",
 						"type": "public",
 						"reference": "elberedskapsavgift",
 						"validPeriod": {
@@ -244,9 +248,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "81b01eb5-9412-575b-a093-159f9a11aba2",
+						"id": "b1bd1e51-2981-51c7-90d4-1d348754c671",
 						"name": "Elsäkerhetsavgift",
-						"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+						"description": "Elsäkerhetsavgift 15,54 kr/år exkl. moms (19,425 kr/år inkl. moms). Myndighetsavgift som betalas en gång per år och faktureras på fakturan som avser januari. Sidan för privatpersoner anger 19,42 kr/år inkl. moms. Prissidan anger beloppet utan årtal; i filen gäller det hela perioden.",
 						"type": "public",
 						"reference": "elsakerhetsavgift",
 						"validPeriod": {
@@ -261,9 +265,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "1494f9c0-388a-53b4-9adb-bd728b3b84b5",
+						"id": "f1cbddb0-ab4b-5e42-8657-8109615b6e03",
 						"name": "Nätövervakningsavgift",
-						"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+						"description": "Nätövervakningsavgift 4,35 kr/år exkl. moms (5,4375 kr/år inkl. moms). Myndighetsavgift som betalas en gång per år och faktureras på fakturan som avser januari. Sidan för privatpersoner anger 5,44 kr/år inkl. moms. Prissidan anger beloppet utan årtal; i filen gäller det hela perioden.",
 						"type": "public",
 						"reference": "natovervakningsavgift",
 						"validPeriod": {
@@ -280,14 +284,15 @@
 				]
 			},
 			"energyPrice": {
-				"id": "53b52817-baa3-5161-8b03-45b9c1800126",
+				"id": "13a510e2-96fd-5087-a120-bb5e689c1fe6",
 				"name": "Elöverföring och energiskatt",
+				"description": "Elöverföring 21,1 öre/kWh exkl. moms, samma pris alla tider och oförändrat mellan 2026 och 2027. Energiskatt tillkommer som egna komponenter.",
 				"costFunction": "sum(energy(c)*price(c))",
 				"components": [
 					{
-						"id": "52fe913f-3fc1-5a80-8808-1fe30d5bcb35",
+						"id": "f180a968-63a4-50c1-9efb-a1e754f319c7",
 						"name": "Elöverföring",
-						"description": "Elöverföring 21,1 öre/kWh exkl. moms.",
+						"description": "Elöverföring 21,1 öre/kWh exkl. moms (26,375 öre/kWh inkl. moms), samma pris alla tider. Sidan för privatpersoner anger 26,3 öre/kWh inkl. moms, både till och med 2026-12-31 och från 2027-01-01. Priset exkl. moms är det som sidan för näringsverksamhet anger för 2026; för 2027 är det inte publicerat och antas oförändrat, eftersom priset inkl. moms är oförändrat. Gäller 2026-01-01 till 2028-01-01 (till men inte med).",
 						"type": "fixed",
 						"reference": "main",
 						"validPeriod": {
@@ -302,9 +307,9 @@
 						"unit": "kWh"
 					},
 					{
-						"id": "821e0b69-5b41-54ae-b974-2a1dcbbf3c2e",
+						"id": "caa20e71-d051-5e38-8b28-460832a6fc3f",
 						"name": "Energiskatt 2026",
-						"description": "Energiskatt 36,00 öre/kWh exkl. moms.",
+						"description": "Statlig energiskatt på el 2026: 36,00 öre/kWh exkl. moms (45,00 öre/kWh inkl. moms), enligt Sundsvall Elnäts prissidor. Skatten fastställs av riksdagen och faktureras av elnätsföretaget; den ingår inte i Sundsvall Elnäts egna avgifter.",
 						"type": "fixed",
 						"reference": "tax",
 						"validPeriod": {
@@ -319,9 +324,9 @@
 						"unit": "kWh"
 					},
 					{
-						"id": "f9ba124b-ada0-5248-ab72-9caba6223981",
+						"id": "8a8c984c-7569-571e-a14f-ce8dfadd3a59",
 						"name": "Energiskatt 2027",
-						"description": "Energiskatt 36,20 öre/kWh exkl. moms.",
+						"description": "Statlig energiskatt på el 2027: 36,20 öre/kWh exkl. moms (45,25 öre/kWh inkl. moms), enligt Sundsvall Elnäts prissidor. Skatten fastställs av riksdagen och faktureras av elnätsföretaget; den ingår inte i Sundsvall Elnäts egna avgifter.",
 						"type": "fixed",
 						"reference": "tax",
 						"validPeriod": {
@@ -338,16 +343,17 @@
 				]
 			},
 			"powerPrice": {
-				"id": "0fa38654-ee88-52e9-9ab6-cc9a98d5e7e8",
+				"id": "bff229b0-a360-5edb-80d6-f9072d73c4d3",
 				"name": "Effektavgift",
-				"costFunction": "sum(peak(c)*price(c))",
+				"description": "Sundsvall Elnät tar inte ut någon effektavgift för säkringsabonnemang.",
+				"costFunction": "0",
 				"components": []
 			}
 		},
 		{
-			"id": "c9ff8c63-279a-5036-8d6b-f03e2d9e08e5",
+			"id": "20620d01-8d4f-56c1-888f-8329e55809bf",
 			"name": "Säkringsabonnemang 20 A",
-			"description": "Säkringsabonnemang för privatpersoner och näringsverksamhet. Ingen effektavgift.",
+			"description": "Säkringsabonnemang 20 A för privatpersoner och näringsverksamhet. Fast avgift efter mätarsäkring och elöverföring per kWh med samma pris alla tider. Ingen effektavgift. Myndighetsavgifterna (elberedskapsavgift, elsäkerhetsavgift och nätövervakningsavgift) ingår inte i den fasta avgiften och ligger som egna komponenter. Priserna är de som Sundsvall Elnät publicerar: priser till och med 2026-12-31 och priser från 2027-01-01. Slutdatumet 2028-01-01 är tekniskt; 2027 års priser gäller tills vidare.",
 			"published": "2026-11-27T10:30:00+01:00",
 			"validPeriod": {
 				"fromIncluding": "2026-01-01",
@@ -356,18 +362,19 @@
 			"timeZone": "Europe/Stockholm",
 			"companyName": "Sundsvall Elnät AB",
 			"companyOrgNo": "556502-7223",
-			"product": "natavgift.sakring.20",
+			"product": "natavgift.sakring.20a",
 			"direction": "consumption",
 			"billingPeriod": "P1M",
 			"fixedPrice": {
-				"id": "e24edf08-b40f-5000-adb1-152ac8fb8f86",
-				"name": "Fasta avgifter",
+				"id": "b29c2311-cb44-51d0-8a03-db6e206270bf",
+				"name": "Fast avgift och myndighetsavgifter",
+				"description": "Säkringsabonnemang 20 A: fast avgift per år, 6 442 kr exkl. moms 2026 och 8 591 kr inkl. moms 2027, samt tre myndighetsavgifter per år.",
 				"costFunction": "sum(price(c))",
 				"components": [
 					{
-						"id": "3cda55f1-dfd3-5ce3-ae3d-6800bf108538",
+						"id": "b089283e-efdb-5218-a123-ee7400c06df0",
 						"name": "Fast avgift 2026",
-						"description": "Publicerat belopp 6442 kr/år exkl. moms. Beloppet inkl. moms är beräknat.",
+						"description": "Fast avgift 6 442 kr/år exkl. moms (8 052,50 kr/år inkl. moms), gäller 2026-01-01 till 2027-01-01 (till men inte med). Sidan för privatpersoner anger 8 053 kr/år inkl. moms, avrundat till hela kronor.",
 						"type": "public",
 						"reference": "main",
 						"validPeriod": {
@@ -382,9 +389,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "2fb60909-ac97-51ba-9272-47aaf7aec8dc",
+						"id": "e60d4393-d1b1-526b-8f03-91d062083e3e",
 						"name": "Fast avgift 2027",
-						"description": "Publicerat belopp 8591 kr/år inkl. moms. Beloppet exkl. moms är beräknat.",
+						"description": "Fast avgift 8 591 kr/år inkl. moms (6 872,80 kr/år exkl. moms), gäller 2027-01-01 till 2028-01-01 (till men inte med). Beloppet inkl. moms är det som sidan för privatpersoner anger. Priset exkl. moms för näringsverksamhet 2027 var inte publicerat när filen skapades och är här beräknat som beloppet inkl. moms delat med 1,25.",
 						"type": "public",
 						"reference": "main",
 						"validPeriod": {
@@ -399,9 +406,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "60aa38aa-3a43-57e8-9e42-f0f5fdca9662",
+						"id": "b139d5a2-2bcd-57cf-bbc4-aa76e226f2c3",
 						"name": "Elberedskapsavgift",
-						"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+						"description": "Elberedskapsavgift 120 kr/år exkl. moms (150 kr/år inkl. moms). Myndighetsavgift som betalas en gång per år och faktureras på fakturan som avser januari. Sidan för privatpersoner anger 150,00 kr/år inkl. moms. Prissidan anger beloppet utan årtal; i filen gäller det hela perioden.",
 						"type": "public",
 						"reference": "elberedskapsavgift",
 						"validPeriod": {
@@ -416,9 +423,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "40b925c8-e03b-5f57-a3f4-681164799ad2",
+						"id": "40501f8f-9d23-5cc3-9ae8-65156214bcdd",
 						"name": "Elsäkerhetsavgift",
-						"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+						"description": "Elsäkerhetsavgift 15,54 kr/år exkl. moms (19,425 kr/år inkl. moms). Myndighetsavgift som betalas en gång per år och faktureras på fakturan som avser januari. Sidan för privatpersoner anger 19,42 kr/år inkl. moms. Prissidan anger beloppet utan årtal; i filen gäller det hela perioden.",
 						"type": "public",
 						"reference": "elsakerhetsavgift",
 						"validPeriod": {
@@ -433,9 +440,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "6b58c1f4-1a48-5fe7-8d6d-22ee8183fcc0",
+						"id": "283341ef-9883-52d9-95c7-d90a21d24030",
 						"name": "Nätövervakningsavgift",
-						"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+						"description": "Nätövervakningsavgift 4,35 kr/år exkl. moms (5,4375 kr/år inkl. moms). Myndighetsavgift som betalas en gång per år och faktureras på fakturan som avser januari. Sidan för privatpersoner anger 5,44 kr/år inkl. moms. Prissidan anger beloppet utan årtal; i filen gäller det hela perioden.",
 						"type": "public",
 						"reference": "natovervakningsavgift",
 						"validPeriod": {
@@ -452,14 +459,15 @@
 				]
 			},
 			"energyPrice": {
-				"id": "54315523-39d2-5b43-bb45-1b73d28d74c1",
+				"id": "842411c2-a2ea-5892-9d5d-fd1eda6adcef",
 				"name": "Elöverföring och energiskatt",
+				"description": "Elöverföring 21,1 öre/kWh exkl. moms, samma pris alla tider och oförändrat mellan 2026 och 2027. Energiskatt tillkommer som egna komponenter.",
 				"costFunction": "sum(energy(c)*price(c))",
 				"components": [
 					{
-						"id": "564f68a2-e7b9-51d3-b8ba-3fe066af33f4",
+						"id": "81b6687e-461d-5b8f-99a9-e31e7d26aae1",
 						"name": "Elöverföring",
-						"description": "Elöverföring 21,1 öre/kWh exkl. moms.",
+						"description": "Elöverföring 21,1 öre/kWh exkl. moms (26,375 öre/kWh inkl. moms), samma pris alla tider. Sidan för privatpersoner anger 26,3 öre/kWh inkl. moms, både till och med 2026-12-31 och från 2027-01-01. Priset exkl. moms är det som sidan för näringsverksamhet anger för 2026; för 2027 är det inte publicerat och antas oförändrat, eftersom priset inkl. moms är oförändrat. Gäller 2026-01-01 till 2028-01-01 (till men inte med).",
 						"type": "fixed",
 						"reference": "main",
 						"validPeriod": {
@@ -474,9 +482,9 @@
 						"unit": "kWh"
 					},
 					{
-						"id": "df401f65-8796-5449-9cef-04a7abf614e6",
+						"id": "fa68edbd-1a2e-5c43-b6ce-b96cd620919a",
 						"name": "Energiskatt 2026",
-						"description": "Energiskatt 36,00 öre/kWh exkl. moms.",
+						"description": "Statlig energiskatt på el 2026: 36,00 öre/kWh exkl. moms (45,00 öre/kWh inkl. moms), enligt Sundsvall Elnäts prissidor. Skatten fastställs av riksdagen och faktureras av elnätsföretaget; den ingår inte i Sundsvall Elnäts egna avgifter.",
 						"type": "fixed",
 						"reference": "tax",
 						"validPeriod": {
@@ -491,9 +499,9 @@
 						"unit": "kWh"
 					},
 					{
-						"id": "14c79ae6-9b79-5dac-9004-ca94485cc0c6",
+						"id": "22e87f72-de9f-5e18-9b4e-145981752a57",
 						"name": "Energiskatt 2027",
-						"description": "Energiskatt 36,20 öre/kWh exkl. moms.",
+						"description": "Statlig energiskatt på el 2027: 36,20 öre/kWh exkl. moms (45,25 öre/kWh inkl. moms), enligt Sundsvall Elnäts prissidor. Skatten fastställs av riksdagen och faktureras av elnätsföretaget; den ingår inte i Sundsvall Elnäts egna avgifter.",
 						"type": "fixed",
 						"reference": "tax",
 						"validPeriod": {
@@ -510,16 +518,17 @@
 				]
 			},
 			"powerPrice": {
-				"id": "e01bf066-3959-515b-b632-b479018c9784",
+				"id": "790d0f9f-caa3-53d6-8da5-3ff0aca5dd9b",
 				"name": "Effektavgift",
-				"costFunction": "sum(peak(c)*price(c))",
+				"description": "Sundsvall Elnät tar inte ut någon effektavgift för säkringsabonnemang.",
+				"costFunction": "0",
 				"components": []
 			}
 		},
 		{
-			"id": "e7e88721-368b-56ea-98ec-b35c6006052e",
+			"id": "506d1433-a835-574e-8288-0f8e9e023ad2",
 			"name": "Säkringsabonnemang 25 A",
-			"description": "Säkringsabonnemang för privatpersoner och näringsverksamhet. Ingen effektavgift.",
+			"description": "Säkringsabonnemang 25 A för privatpersoner och näringsverksamhet. Fast avgift efter mätarsäkring och elöverföring per kWh med samma pris alla tider. Ingen effektavgift. Myndighetsavgifterna (elberedskapsavgift, elsäkerhetsavgift och nätövervakningsavgift) ingår inte i den fasta avgiften och ligger som egna komponenter. Priserna är de som Sundsvall Elnät publicerar: priser till och med 2026-12-31 och priser från 2027-01-01. Slutdatumet 2028-01-01 är tekniskt; 2027 års priser gäller tills vidare.",
 			"published": "2026-11-27T10:30:00+01:00",
 			"validPeriod": {
 				"fromIncluding": "2026-01-01",
@@ -528,18 +537,19 @@
 			"timeZone": "Europe/Stockholm",
 			"companyName": "Sundsvall Elnät AB",
 			"companyOrgNo": "556502-7223",
-			"product": "natavgift.sakring.25",
+			"product": "natavgift.sakring.25a",
 			"direction": "consumption",
 			"billingPeriod": "P1M",
 			"fixedPrice": {
-				"id": "dcdbd0f3-b726-5411-8530-f18f51b10366",
-				"name": "Fasta avgifter",
+				"id": "0603fe73-cd5d-514e-bad4-5cd82320a8b4",
+				"name": "Fast avgift och myndighetsavgifter",
+				"description": "Säkringsabonnemang 25 A: fast avgift per år, 8 742 kr exkl. moms 2026 och 11 740 kr inkl. moms 2027, samt tre myndighetsavgifter per år.",
 				"costFunction": "sum(price(c))",
 				"components": [
 					{
-						"id": "df376608-e5d4-5dd5-883e-13cc86a93687",
+						"id": "8352699b-77e2-56e9-a683-72925c16f256",
 						"name": "Fast avgift 2026",
-						"description": "Publicerat belopp 8742 kr/år exkl. moms. Beloppet inkl. moms är beräknat.",
+						"description": "Fast avgift 8 742 kr/år exkl. moms (10 927,50 kr/år inkl. moms), gäller 2026-01-01 till 2027-01-01 (till men inte med). Sidan för privatpersoner anger 10 928 kr/år inkl. moms, avrundat till hela kronor.",
 						"type": "public",
 						"reference": "main",
 						"validPeriod": {
@@ -554,9 +564,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "09c808a6-71ef-5d96-9446-78cfe0f2d005",
+						"id": "7eca5709-09f3-5da5-baa6-6e13d0c12818",
 						"name": "Fast avgift 2027",
-						"description": "Publicerat belopp 11740 kr/år inkl. moms. Beloppet exkl. moms är beräknat.",
+						"description": "Fast avgift 11 740 kr/år inkl. moms (9 392 kr/år exkl. moms), gäller 2027-01-01 till 2028-01-01 (till men inte med). Beloppet inkl. moms är det som sidan för privatpersoner anger. Priset exkl. moms för näringsverksamhet 2027 var inte publicerat när filen skapades och är här beräknat som beloppet inkl. moms delat med 1,25.",
 						"type": "public",
 						"reference": "main",
 						"validPeriod": {
@@ -571,9 +581,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "32e88d8e-16e1-5b22-a9ed-9cec16fd5266",
+						"id": "60485eb0-5410-5326-bb4d-5c8b38ef3bcc",
 						"name": "Elberedskapsavgift",
-						"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+						"description": "Elberedskapsavgift 120 kr/år exkl. moms (150 kr/år inkl. moms). Myndighetsavgift som betalas en gång per år och faktureras på fakturan som avser januari. Sidan för privatpersoner anger 150,00 kr/år inkl. moms. Prissidan anger beloppet utan årtal; i filen gäller det hela perioden.",
 						"type": "public",
 						"reference": "elberedskapsavgift",
 						"validPeriod": {
@@ -588,9 +598,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "fc187965-99b7-56f5-b4fe-9765956284bc",
+						"id": "cb273948-d674-5b95-ae8b-9eb1ebff10aa",
 						"name": "Elsäkerhetsavgift",
-						"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+						"description": "Elsäkerhetsavgift 15,54 kr/år exkl. moms (19,425 kr/år inkl. moms). Myndighetsavgift som betalas en gång per år och faktureras på fakturan som avser januari. Sidan för privatpersoner anger 19,42 kr/år inkl. moms. Prissidan anger beloppet utan årtal; i filen gäller det hela perioden.",
 						"type": "public",
 						"reference": "elsakerhetsavgift",
 						"validPeriod": {
@@ -605,9 +615,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "aaf585e2-4a6e-558b-bc6c-761b4bf1a6d6",
+						"id": "cbf2072c-1d0c-5cc1-85cc-bf17c17b7d91",
 						"name": "Nätövervakningsavgift",
-						"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+						"description": "Nätövervakningsavgift 4,35 kr/år exkl. moms (5,4375 kr/år inkl. moms). Myndighetsavgift som betalas en gång per år och faktureras på fakturan som avser januari. Sidan för privatpersoner anger 5,44 kr/år inkl. moms. Prissidan anger beloppet utan årtal; i filen gäller det hela perioden.",
 						"type": "public",
 						"reference": "natovervakningsavgift",
 						"validPeriod": {
@@ -624,14 +634,15 @@
 				]
 			},
 			"energyPrice": {
-				"id": "cadb2edf-2559-5569-ba95-de115a7b9e59",
+				"id": "744c2be2-d9ed-501e-a8c9-1ff7ba1cf725",
 				"name": "Elöverföring och energiskatt",
+				"description": "Elöverföring 21,1 öre/kWh exkl. moms, samma pris alla tider och oförändrat mellan 2026 och 2027. Energiskatt tillkommer som egna komponenter.",
 				"costFunction": "sum(energy(c)*price(c))",
 				"components": [
 					{
-						"id": "47332725-3d19-51ea-a1ea-a0ffc8c8aba2",
+						"id": "80c3d7e3-d8c5-5468-8540-9ab6cb094d40",
 						"name": "Elöverföring",
-						"description": "Elöverföring 21,1 öre/kWh exkl. moms.",
+						"description": "Elöverföring 21,1 öre/kWh exkl. moms (26,375 öre/kWh inkl. moms), samma pris alla tider. Sidan för privatpersoner anger 26,3 öre/kWh inkl. moms, både till och med 2026-12-31 och från 2027-01-01. Priset exkl. moms är det som sidan för näringsverksamhet anger för 2026; för 2027 är det inte publicerat och antas oförändrat, eftersom priset inkl. moms är oförändrat. Gäller 2026-01-01 till 2028-01-01 (till men inte med).",
 						"type": "fixed",
 						"reference": "main",
 						"validPeriod": {
@@ -646,9 +657,9 @@
 						"unit": "kWh"
 					},
 					{
-						"id": "fc499a54-6800-570a-aa8b-4e1924ab28d0",
+						"id": "a29c0e9e-66be-5e17-a464-ff9d5d502c6b",
 						"name": "Energiskatt 2026",
-						"description": "Energiskatt 36,00 öre/kWh exkl. moms.",
+						"description": "Statlig energiskatt på el 2026: 36,00 öre/kWh exkl. moms (45,00 öre/kWh inkl. moms), enligt Sundsvall Elnäts prissidor. Skatten fastställs av riksdagen och faktureras av elnätsföretaget; den ingår inte i Sundsvall Elnäts egna avgifter.",
 						"type": "fixed",
 						"reference": "tax",
 						"validPeriod": {
@@ -663,9 +674,9 @@
 						"unit": "kWh"
 					},
 					{
-						"id": "a5cce342-bbe8-5d87-9b3f-569fcb870556",
+						"id": "75d2fad4-1f4e-52ae-b639-8e06470f2501",
 						"name": "Energiskatt 2027",
-						"description": "Energiskatt 36,20 öre/kWh exkl. moms.",
+						"description": "Statlig energiskatt på el 2027: 36,20 öre/kWh exkl. moms (45,25 öre/kWh inkl. moms), enligt Sundsvall Elnäts prissidor. Skatten fastställs av riksdagen och faktureras av elnätsföretaget; den ingår inte i Sundsvall Elnäts egna avgifter.",
 						"type": "fixed",
 						"reference": "tax",
 						"validPeriod": {
@@ -682,16 +693,17 @@
 				]
 			},
 			"powerPrice": {
-				"id": "02632e6d-4218-585f-94de-e0e72d6adb3f",
+				"id": "908de1f1-dde8-57ae-a685-88453fb42929",
 				"name": "Effektavgift",
-				"costFunction": "sum(peak(c)*price(c))",
+				"description": "Sundsvall Elnät tar inte ut någon effektavgift för säkringsabonnemang.",
+				"costFunction": "0",
 				"components": []
 			}
 		},
 		{
-			"id": "63c73fc8-ef29-5274-931b-9b2766d062fa",
+			"id": "89e79d66-aadd-532e-9bbe-b4a54990e4c2",
 			"name": "Säkringsabonnemang 35 A",
-			"description": "Säkringsabonnemang för privatpersoner och näringsverksamhet. Ingen effektavgift.",
+			"description": "Säkringsabonnemang 35 A för privatpersoner och näringsverksamhet. Fast avgift efter mätarsäkring och elöverföring per kWh med samma pris alla tider. Ingen effektavgift. Myndighetsavgifterna (elberedskapsavgift, elsäkerhetsavgift och nätövervakningsavgift) ingår inte i den fasta avgiften och ligger som egna komponenter. Priserna är de som Sundsvall Elnät publicerar: priser till och med 2026-12-31 och priser från 2027-01-01. Slutdatumet 2028-01-01 är tekniskt; 2027 års priser gäller tills vidare.",
 			"published": "2026-11-27T10:30:00+01:00",
 			"validPeriod": {
 				"fromIncluding": "2026-01-01",
@@ -700,18 +712,19 @@
 			"timeZone": "Europe/Stockholm",
 			"companyName": "Sundsvall Elnät AB",
 			"companyOrgNo": "556502-7223",
-			"product": "natavgift.sakring.35",
+			"product": "natavgift.sakring.35a",
 			"direction": "consumption",
 			"billingPeriod": "P1M",
 			"fixedPrice": {
-				"id": "c49680d7-5766-5c38-bd5f-9dbdc4a88e58",
-				"name": "Fasta avgifter",
+				"id": "23d47eab-5bfe-5501-8440-4f0adf223f7e",
+				"name": "Fast avgift och myndighetsavgifter",
+				"description": "Säkringsabonnemang 35 A: fast avgift per år, 12 045 kr exkl. moms 2026 och 16 196 kr inkl. moms 2027, samt tre myndighetsavgifter per år.",
 				"costFunction": "sum(price(c))",
 				"components": [
 					{
-						"id": "4f870b8e-b7e2-5eec-bb15-4e506f5f272c",
+						"id": "28fb7313-4313-50ea-90d1-38420085d889",
 						"name": "Fast avgift 2026",
-						"description": "Publicerat belopp 12045 kr/år exkl. moms. Beloppet inkl. moms är beräknat.",
+						"description": "Fast avgift 12 045 kr/år exkl. moms (15 056,25 kr/år inkl. moms), gäller 2026-01-01 till 2027-01-01 (till men inte med). Sidan för privatpersoner anger 15 056 kr/år inkl. moms, avrundat till hela kronor.",
 						"type": "public",
 						"reference": "main",
 						"validPeriod": {
@@ -726,9 +739,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "787cdf45-a8d1-5482-9d68-9eced55d249e",
+						"id": "29910b4a-e274-5db6-904d-5594bbafdd88",
 						"name": "Fast avgift 2027",
-						"description": "Publicerat belopp 16196 kr/år inkl. moms. Beloppet exkl. moms är beräknat.",
+						"description": "Fast avgift 16 196 kr/år inkl. moms (12 956,80 kr/år exkl. moms), gäller 2027-01-01 till 2028-01-01 (till men inte med). Beloppet inkl. moms är det som sidan för privatpersoner anger. Priset exkl. moms för näringsverksamhet 2027 var inte publicerat när filen skapades och är här beräknat som beloppet inkl. moms delat med 1,25.",
 						"type": "public",
 						"reference": "main",
 						"validPeriod": {
@@ -743,9 +756,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "b26c2ffe-28b1-5372-9576-0091a6494a91",
+						"id": "bb4d9112-8422-5000-ad3b-44608126e415",
 						"name": "Elberedskapsavgift",
-						"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+						"description": "Elberedskapsavgift 120 kr/år exkl. moms (150 kr/år inkl. moms). Myndighetsavgift som betalas en gång per år och faktureras på fakturan som avser januari. Sidan för privatpersoner anger 150,00 kr/år inkl. moms. Prissidan anger beloppet utan årtal; i filen gäller det hela perioden.",
 						"type": "public",
 						"reference": "elberedskapsavgift",
 						"validPeriod": {
@@ -760,9 +773,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "713a2838-6b89-5214-893a-7c0e14387228",
+						"id": "4f3703cc-e1eb-5914-b491-aeb1768711e7",
 						"name": "Elsäkerhetsavgift",
-						"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+						"description": "Elsäkerhetsavgift 15,54 kr/år exkl. moms (19,425 kr/år inkl. moms). Myndighetsavgift som betalas en gång per år och faktureras på fakturan som avser januari. Sidan för privatpersoner anger 19,42 kr/år inkl. moms. Prissidan anger beloppet utan årtal; i filen gäller det hela perioden.",
 						"type": "public",
 						"reference": "elsakerhetsavgift",
 						"validPeriod": {
@@ -777,9 +790,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "c1b90c15-dac1-5cc7-8ca5-439ab74b1fd9",
+						"id": "acfc323c-68d5-548e-864b-343f5a3441df",
 						"name": "Nätövervakningsavgift",
-						"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+						"description": "Nätövervakningsavgift 4,35 kr/år exkl. moms (5,4375 kr/år inkl. moms). Myndighetsavgift som betalas en gång per år och faktureras på fakturan som avser januari. Sidan för privatpersoner anger 5,44 kr/år inkl. moms. Prissidan anger beloppet utan årtal; i filen gäller det hela perioden.",
 						"type": "public",
 						"reference": "natovervakningsavgift",
 						"validPeriod": {
@@ -796,14 +809,15 @@
 				]
 			},
 			"energyPrice": {
-				"id": "d2072676-f746-5a11-88e1-dde52f659952",
+				"id": "41e7b872-b77f-5e54-9e1c-c697964ad1cd",
 				"name": "Elöverföring och energiskatt",
+				"description": "Elöverföring 21,1 öre/kWh exkl. moms, samma pris alla tider och oförändrat mellan 2026 och 2027. Energiskatt tillkommer som egna komponenter.",
 				"costFunction": "sum(energy(c)*price(c))",
 				"components": [
 					{
-						"id": "27f9152b-5a9b-5802-93db-727d90cf7fc8",
+						"id": "b91489b4-20eb-5f63-a8e4-f3c85fb2e238",
 						"name": "Elöverföring",
-						"description": "Elöverföring 21,1 öre/kWh exkl. moms.",
+						"description": "Elöverföring 21,1 öre/kWh exkl. moms (26,375 öre/kWh inkl. moms), samma pris alla tider. Sidan för privatpersoner anger 26,3 öre/kWh inkl. moms, både till och med 2026-12-31 och från 2027-01-01. Priset exkl. moms är det som sidan för näringsverksamhet anger för 2026; för 2027 är det inte publicerat och antas oförändrat, eftersom priset inkl. moms är oförändrat. Gäller 2026-01-01 till 2028-01-01 (till men inte med).",
 						"type": "fixed",
 						"reference": "main",
 						"validPeriod": {
@@ -818,9 +832,9 @@
 						"unit": "kWh"
 					},
 					{
-						"id": "012db0c4-66b4-55cc-a715-efbf20c30461",
+						"id": "eb15a205-01e9-545d-b1c0-422601ce5d5a",
 						"name": "Energiskatt 2026",
-						"description": "Energiskatt 36,00 öre/kWh exkl. moms.",
+						"description": "Statlig energiskatt på el 2026: 36,00 öre/kWh exkl. moms (45,00 öre/kWh inkl. moms), enligt Sundsvall Elnäts prissidor. Skatten fastställs av riksdagen och faktureras av elnätsföretaget; den ingår inte i Sundsvall Elnäts egna avgifter.",
 						"type": "fixed",
 						"reference": "tax",
 						"validPeriod": {
@@ -835,9 +849,9 @@
 						"unit": "kWh"
 					},
 					{
-						"id": "8bf3fcdd-50ad-5630-a3f3-0301977b1976",
+						"id": "2d3fd651-c050-5787-8ccf-d2c025d3db23",
 						"name": "Energiskatt 2027",
-						"description": "Energiskatt 36,20 öre/kWh exkl. moms.",
+						"description": "Statlig energiskatt på el 2027: 36,20 öre/kWh exkl. moms (45,25 öre/kWh inkl. moms), enligt Sundsvall Elnäts prissidor. Skatten fastställs av riksdagen och faktureras av elnätsföretaget; den ingår inte i Sundsvall Elnäts egna avgifter.",
 						"type": "fixed",
 						"reference": "tax",
 						"validPeriod": {
@@ -854,16 +868,17 @@
 				]
 			},
 			"powerPrice": {
-				"id": "c46674b6-3f87-5d7b-8aad-d54af70380f8",
+				"id": "6e22f746-e249-5639-81ce-90a64b25594c",
 				"name": "Effektavgift",
-				"costFunction": "sum(peak(c)*price(c))",
+				"description": "Sundsvall Elnät tar inte ut någon effektavgift för säkringsabonnemang.",
+				"costFunction": "0",
 				"components": []
 			}
 		},
 		{
-			"id": "293e8612-1ac4-5cd7-bd6e-7eec225aae12",
+			"id": "5f902470-9170-5276-a226-81127fa1d0b5",
 			"name": "Säkringsabonnemang 50 A",
-			"description": "Säkringsabonnemang för privatpersoner och näringsverksamhet. Ingen effektavgift.",
+			"description": "Säkringsabonnemang 50 A för privatpersoner och näringsverksamhet. Fast avgift efter mätarsäkring och elöverföring per kWh med samma pris alla tider. Ingen effektavgift. Myndighetsavgifterna (elberedskapsavgift, elsäkerhetsavgift och nätövervakningsavgift) ingår inte i den fasta avgiften och ligger som egna komponenter. Priserna är de som Sundsvall Elnät publicerar: priser till och med 2026-12-31 och priser från 2027-01-01. Slutdatumet 2028-01-01 är tekniskt; 2027 års priser gäller tills vidare.",
 			"published": "2026-11-27T10:30:00+01:00",
 			"validPeriod": {
 				"fromIncluding": "2026-01-01",
@@ -872,18 +887,19 @@
 			"timeZone": "Europe/Stockholm",
 			"companyName": "Sundsvall Elnät AB",
 			"companyOrgNo": "556502-7223",
-			"product": "natavgift.sakring.50",
+			"product": "natavgift.sakring.50a",
 			"direction": "consumption",
 			"billingPeriod": "P1M",
 			"fixedPrice": {
-				"id": "9a6c76cd-708d-5470-ace7-e60c9040c595",
-				"name": "Fasta avgifter",
+				"id": "4893cad2-60ba-5463-b2a3-e5fae130a2f3",
+				"name": "Fast avgift och myndighetsavgifter",
+				"description": "Säkringsabonnemang 50 A: fast avgift per år, 16 856 kr exkl. moms 2026 och 22 645 kr inkl. moms 2027, samt tre myndighetsavgifter per år.",
 				"costFunction": "sum(price(c))",
 				"components": [
 					{
-						"id": "daf6d1ef-a105-5d39-91ef-ae38e9ebfea3",
+						"id": "c16460c8-078d-57fb-a459-a2f5a21d53d0",
 						"name": "Fast avgift 2026",
-						"description": "Publicerat belopp 16856 kr/år exkl. moms. Beloppet inkl. moms är beräknat.",
+						"description": "Fast avgift 16 856 kr/år exkl. moms (21 070 kr/år inkl. moms), gäller 2026-01-01 till 2027-01-01 (till men inte med). Sidan för privatpersoner anger 21 070 kr/år inkl. moms, avrundat till hela kronor.",
 						"type": "public",
 						"reference": "main",
 						"validPeriod": {
@@ -898,9 +914,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "43f25026-a355-55d4-9d67-9d6665df8c3b",
+						"id": "8dcd9d71-99c7-5dab-b75e-d8073f621e22",
 						"name": "Fast avgift 2027",
-						"description": "Publicerat belopp 22645 kr/år inkl. moms. Beloppet exkl. moms är beräknat.",
+						"description": "Fast avgift 22 645 kr/år inkl. moms (18 116 kr/år exkl. moms), gäller 2027-01-01 till 2028-01-01 (till men inte med). Beloppet inkl. moms är det som sidan för privatpersoner anger. Priset exkl. moms för näringsverksamhet 2027 var inte publicerat när filen skapades och är här beräknat som beloppet inkl. moms delat med 1,25.",
 						"type": "public",
 						"reference": "main",
 						"validPeriod": {
@@ -915,9 +931,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "f5830f12-1155-5940-b281-dcf13398a3dd",
+						"id": "9fc4b077-43fe-5748-8ad8-66813859e842",
 						"name": "Elberedskapsavgift",
-						"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+						"description": "Elberedskapsavgift 120 kr/år exkl. moms (150 kr/år inkl. moms). Myndighetsavgift som betalas en gång per år och faktureras på fakturan som avser januari. Sidan för privatpersoner anger 150,00 kr/år inkl. moms. Prissidan anger beloppet utan årtal; i filen gäller det hela perioden.",
 						"type": "public",
 						"reference": "elberedskapsavgift",
 						"validPeriod": {
@@ -932,9 +948,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "63962511-198a-5d26-b254-caeebb895bcb",
+						"id": "8d63f2f7-6839-5afd-9dad-4c87bbf5e083",
 						"name": "Elsäkerhetsavgift",
-						"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+						"description": "Elsäkerhetsavgift 15,54 kr/år exkl. moms (19,425 kr/år inkl. moms). Myndighetsavgift som betalas en gång per år och faktureras på fakturan som avser januari. Sidan för privatpersoner anger 19,42 kr/år inkl. moms. Prissidan anger beloppet utan årtal; i filen gäller det hela perioden.",
 						"type": "public",
 						"reference": "elsakerhetsavgift",
 						"validPeriod": {
@@ -949,9 +965,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "9152320a-20b9-523e-8bca-8cdff7d6c966",
+						"id": "55567048-837a-5948-9174-25ce4f577d01",
 						"name": "Nätövervakningsavgift",
-						"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+						"description": "Nätövervakningsavgift 4,35 kr/år exkl. moms (5,4375 kr/år inkl. moms). Myndighetsavgift som betalas en gång per år och faktureras på fakturan som avser januari. Sidan för privatpersoner anger 5,44 kr/år inkl. moms. Prissidan anger beloppet utan årtal; i filen gäller det hela perioden.",
 						"type": "public",
 						"reference": "natovervakningsavgift",
 						"validPeriod": {
@@ -968,14 +984,15 @@
 				]
 			},
 			"energyPrice": {
-				"id": "d86a6563-1c1d-586f-b1bc-4b80f3863458",
+				"id": "4ce69c28-10ff-531e-bb33-cf3f365a8c4f",
 				"name": "Elöverföring och energiskatt",
+				"description": "Elöverföring 21,1 öre/kWh exkl. moms, samma pris alla tider och oförändrat mellan 2026 och 2027. Energiskatt tillkommer som egna komponenter.",
 				"costFunction": "sum(energy(c)*price(c))",
 				"components": [
 					{
-						"id": "647796c6-bd18-5ce4-96ad-266b552a0ef0",
+						"id": "66af5097-4af4-561e-afb1-95d8d4284f18",
 						"name": "Elöverföring",
-						"description": "Elöverföring 21,1 öre/kWh exkl. moms.",
+						"description": "Elöverföring 21,1 öre/kWh exkl. moms (26,375 öre/kWh inkl. moms), samma pris alla tider. Sidan för privatpersoner anger 26,3 öre/kWh inkl. moms, både till och med 2026-12-31 och från 2027-01-01. Priset exkl. moms är det som sidan för näringsverksamhet anger för 2026; för 2027 är det inte publicerat och antas oförändrat, eftersom priset inkl. moms är oförändrat. Gäller 2026-01-01 till 2028-01-01 (till men inte med).",
 						"type": "fixed",
 						"reference": "main",
 						"validPeriod": {
@@ -990,9 +1007,9 @@
 						"unit": "kWh"
 					},
 					{
-						"id": "cd06c843-a202-5d25-991d-5ea9d40067d6",
+						"id": "c40b7208-ecb0-528c-8dd7-c8b995c7d9d7",
 						"name": "Energiskatt 2026",
-						"description": "Energiskatt 36,00 öre/kWh exkl. moms.",
+						"description": "Statlig energiskatt på el 2026: 36,00 öre/kWh exkl. moms (45,00 öre/kWh inkl. moms), enligt Sundsvall Elnäts prissidor. Skatten fastställs av riksdagen och faktureras av elnätsföretaget; den ingår inte i Sundsvall Elnäts egna avgifter.",
 						"type": "fixed",
 						"reference": "tax",
 						"validPeriod": {
@@ -1007,9 +1024,9 @@
 						"unit": "kWh"
 					},
 					{
-						"id": "814becc2-a8aa-56a7-baad-df7286577304",
+						"id": "7d4de3d9-e53b-5e88-998c-8d0c92916953",
 						"name": "Energiskatt 2027",
-						"description": "Energiskatt 36,20 öre/kWh exkl. moms.",
+						"description": "Statlig energiskatt på el 2027: 36,20 öre/kWh exkl. moms (45,25 öre/kWh inkl. moms), enligt Sundsvall Elnäts prissidor. Skatten fastställs av riksdagen och faktureras av elnätsföretaget; den ingår inte i Sundsvall Elnäts egna avgifter.",
 						"type": "fixed",
 						"reference": "tax",
 						"validPeriod": {
@@ -1026,16 +1043,17 @@
 				]
 			},
 			"powerPrice": {
-				"id": "9406a9ba-2c6b-5652-b480-7c384b9ca254",
+				"id": "21d94bbc-0ec0-503b-bbc6-e31765942836",
 				"name": "Effektavgift",
-				"costFunction": "sum(peak(c)*price(c))",
+				"description": "Sundsvall Elnät tar inte ut någon effektavgift för säkringsabonnemang.",
+				"costFunction": "0",
 				"components": []
 			}
 		},
 		{
-			"id": "7d8bf4f9-8764-58e6-93ba-00d9a5c835a9",
+			"id": "1f3bce29-e2a5-5eb0-9768-e46461617d28",
 			"name": "Säkringsabonnemang 63 A",
-			"description": "Säkringsabonnemang för privatpersoner och näringsverksamhet. Ingen effektavgift.",
+			"description": "Säkringsabonnemang 63 A för privatpersoner och näringsverksamhet. Fast avgift efter mätarsäkring och elöverföring per kWh med samma pris alla tider. Ingen effektavgift. Myndighetsavgifterna (elberedskapsavgift, elsäkerhetsavgift och nätövervakningsavgift) ingår inte i den fasta avgiften och ligger som egna komponenter. Priserna är de som Sundsvall Elnät publicerar: priser till och med 2026-12-31 och priser från 2027-01-01. Slutdatumet 2028-01-01 är tekniskt; 2027 års priser gäller tills vidare.",
 			"published": "2026-11-27T10:30:00+01:00",
 			"validPeriod": {
 				"fromIncluding": "2026-01-01",
@@ -1044,18 +1062,19 @@
 			"timeZone": "Europe/Stockholm",
 			"companyName": "Sundsvall Elnät AB",
 			"companyOrgNo": "556502-7223",
-			"product": "natavgift.sakring.63",
+			"product": "natavgift.sakring.63a",
 			"direction": "consumption",
 			"billingPeriod": "P1M",
 			"fixedPrice": {
-				"id": "cd095f90-a6fe-5358-b481-df5370ab63e3",
-				"name": "Fasta avgifter",
+				"id": "a59b0a32-ce6f-524f-8b36-1f4f37ea69e6",
+				"name": "Fast avgift och myndighetsavgifter",
+				"description": "Säkringsabonnemang 63 A: fast avgift per år, 21 715 kr exkl. moms 2026 och 29 156 kr inkl. moms 2027, samt tre myndighetsavgifter per år.",
 				"costFunction": "sum(price(c))",
 				"components": [
 					{
-						"id": "919060ed-f783-50cd-a7cf-b549748ef855",
+						"id": "e604512c-091c-5d98-a067-bf81bb5f969e",
 						"name": "Fast avgift 2026",
-						"description": "Publicerat belopp 21715 kr/år exkl. moms. Beloppet inkl. moms är beräknat.",
+						"description": "Fast avgift 21 715 kr/år exkl. moms (27 143,75 kr/år inkl. moms), gäller 2026-01-01 till 2027-01-01 (till men inte med). Sidan för privatpersoner anger 27 144 kr/år inkl. moms, avrundat till hela kronor.",
 						"type": "public",
 						"reference": "main",
 						"validPeriod": {
@@ -1070,9 +1089,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "e78b699c-6235-5c4a-b9cc-7fd3fd6a074e",
+						"id": "b7a66483-aff8-5f89-ad2c-ff7e9a5647c6",
 						"name": "Fast avgift 2027",
-						"description": "Publicerat belopp 29156 kr/år inkl. moms. Beloppet exkl. moms är beräknat.",
+						"description": "Fast avgift 29 156 kr/år inkl. moms (23 324,80 kr/år exkl. moms), gäller 2027-01-01 till 2028-01-01 (till men inte med). Beloppet inkl. moms är det som sidan för privatpersoner anger. Priset exkl. moms för näringsverksamhet 2027 var inte publicerat när filen skapades och är här beräknat som beloppet inkl. moms delat med 1,25.",
 						"type": "public",
 						"reference": "main",
 						"validPeriod": {
@@ -1087,9 +1106,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "af743c5f-33db-5ffc-9c0a-b4b916bf331d",
+						"id": "7729b756-28ec-511f-b778-9be699f116d5",
 						"name": "Elberedskapsavgift",
-						"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+						"description": "Elberedskapsavgift 120 kr/år exkl. moms (150 kr/år inkl. moms). Myndighetsavgift som betalas en gång per år och faktureras på fakturan som avser januari. Sidan för privatpersoner anger 150,00 kr/år inkl. moms. Prissidan anger beloppet utan årtal; i filen gäller det hela perioden.",
 						"type": "public",
 						"reference": "elberedskapsavgift",
 						"validPeriod": {
@@ -1104,9 +1123,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "6b8c2fac-708f-546d-8354-8a9bbe2670f5",
+						"id": "72055466-d880-5c4c-9c78-3596ad5d8878",
 						"name": "Elsäkerhetsavgift",
-						"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+						"description": "Elsäkerhetsavgift 15,54 kr/år exkl. moms (19,425 kr/år inkl. moms). Myndighetsavgift som betalas en gång per år och faktureras på fakturan som avser januari. Sidan för privatpersoner anger 19,42 kr/år inkl. moms. Prissidan anger beloppet utan årtal; i filen gäller det hela perioden.",
 						"type": "public",
 						"reference": "elsakerhetsavgift",
 						"validPeriod": {
@@ -1121,9 +1140,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "2bfc952a-3e3c-5b85-913d-d8d4235157f9",
+						"id": "95203a10-4709-5d70-bc08-6c8a6322dcd9",
 						"name": "Nätövervakningsavgift",
-						"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+						"description": "Nätövervakningsavgift 4,35 kr/år exkl. moms (5,4375 kr/år inkl. moms). Myndighetsavgift som betalas en gång per år och faktureras på fakturan som avser januari. Sidan för privatpersoner anger 5,44 kr/år inkl. moms. Prissidan anger beloppet utan årtal; i filen gäller det hela perioden.",
 						"type": "public",
 						"reference": "natovervakningsavgift",
 						"validPeriod": {
@@ -1140,14 +1159,15 @@
 				]
 			},
 			"energyPrice": {
-				"id": "af9ffb08-f9dd-5198-a3a6-571c9fccdd34",
+				"id": "d9f1e845-5cfa-5131-8169-998f995b1f86",
 				"name": "Elöverföring och energiskatt",
+				"description": "Elöverföring 21,1 öre/kWh exkl. moms, samma pris alla tider och oförändrat mellan 2026 och 2027. Energiskatt tillkommer som egna komponenter.",
 				"costFunction": "sum(energy(c)*price(c))",
 				"components": [
 					{
-						"id": "5c93dad5-1462-565c-b4d2-6e77fb6774d4",
+						"id": "dd72349a-2b67-5223-beee-8bb0fc618a8f",
 						"name": "Elöverföring",
-						"description": "Elöverföring 21,1 öre/kWh exkl. moms.",
+						"description": "Elöverföring 21,1 öre/kWh exkl. moms (26,375 öre/kWh inkl. moms), samma pris alla tider. Sidan för privatpersoner anger 26,3 öre/kWh inkl. moms, både till och med 2026-12-31 och från 2027-01-01. Priset exkl. moms är det som sidan för näringsverksamhet anger för 2026; för 2027 är det inte publicerat och antas oförändrat, eftersom priset inkl. moms är oförändrat. Gäller 2026-01-01 till 2028-01-01 (till men inte med).",
 						"type": "fixed",
 						"reference": "main",
 						"validPeriod": {
@@ -1162,9 +1182,9 @@
 						"unit": "kWh"
 					},
 					{
-						"id": "9a25bbfb-3bc9-506d-9579-e734b0b8cc8e",
+						"id": "1dc1ee41-3040-57e7-a286-7113eec038e7",
 						"name": "Energiskatt 2026",
-						"description": "Energiskatt 36,00 öre/kWh exkl. moms.",
+						"description": "Statlig energiskatt på el 2026: 36,00 öre/kWh exkl. moms (45,00 öre/kWh inkl. moms), enligt Sundsvall Elnäts prissidor. Skatten fastställs av riksdagen och faktureras av elnätsföretaget; den ingår inte i Sundsvall Elnäts egna avgifter.",
 						"type": "fixed",
 						"reference": "tax",
 						"validPeriod": {
@@ -1179,9 +1199,9 @@
 						"unit": "kWh"
 					},
 					{
-						"id": "fadc8483-e1f3-5ac1-9282-dc8047a09c77",
+						"id": "93473ecd-5d04-5596-a4aa-0082a5cab1ba",
 						"name": "Energiskatt 2027",
-						"description": "Energiskatt 36,20 öre/kWh exkl. moms.",
+						"description": "Statlig energiskatt på el 2027: 36,20 öre/kWh exkl. moms (45,25 öre/kWh inkl. moms), enligt Sundsvall Elnäts prissidor. Skatten fastställs av riksdagen och faktureras av elnätsföretaget; den ingår inte i Sundsvall Elnäts egna avgifter.",
 						"type": "fixed",
 						"reference": "tax",
 						"validPeriod": {
@@ -1198,17 +1218,18 @@
 				]
 			},
 			"powerPrice": {
-				"id": "d9627005-5201-554b-9ab5-007a1e1bfaad",
+				"id": "468df0d8-9ab6-58e7-aa65-6d0576a409b4",
 				"name": "Effektavgift",
-				"costFunction": "sum(peak(c)*price(c))",
+				"description": "Sundsvall Elnät tar inte ut någon effektavgift för säkringsabonnemang.",
+				"costFunction": "0",
 				"components": []
 			}
 		},
 		{
-			"id": "ea1da5a4-3a33-5add-8ff8-0c652a8652f5",
+			"id": "05d12cf5-b449-527f-a7be-7d02351fe454",
 			"name": "Effektabonnemang lågspänning 0,4 kV",
-			"description": "Effektabonnemang för kunder som behöver högre säkring än 63 A. Reaktiv effekt: 180 kr/kVAr och år för uttag över 40 % av aktiv effekt (kan inte uttryckas som priskomponent).",
-			"published": "2026-11-27T10:30:00+01:00",
+			"description": "Effektabonnemang på lågspänning 0,4 kV, för kunder som behöver en högre säkring än 63 A. Fast nätavgift per år, elöverföring per kWh, effektavgift på månadens högsta timmedeleffekt och ett tillägg på månadens högsta timmedeleffekt under höglasttid (november-mars, måndag-fredag kl. 06-22). Reaktiv effekt: 180 kr/kVAr och år exkl. moms (225 kr inkl. moms) för reaktivt uttag som överstiger 40 % av uppmätt aktiv effekt, beräknat per månad till och med 2026-12-31 som (180 kr x månadens reaktiva överuttag / 365 dagar) x antal dagar i månaden och från 2027-01-01 som 180 kr x månadens reaktiva överuttag / 12. Avgiften för reaktiv effekt kan inte uttryckas som priskomponent i formatet och anges bara i text. Från 2027-01-01 beräknas effektavgiften per månad som årspriset delat med tolv och tillägget under höglasttid som årspriset delat med fem, utan hänsyn till antal dagar i månaden. Myndighetsavgifterna (elberedskapsavgift, elsäkerhetsavgift och nätövervakningsavgift) ingår inte i den fasta avgiften och ligger som egna komponenter. Priserna är de som Sundsvall Elnät publicerar: priser till och med 2026-12-31 och priser från 2027-01-01. Slutdatumet 2028-01-01 är tekniskt; 2027 års priser gäller tills vidare.",
+			"published": "2026-12-08T08:05:00+01:00",
 			"validPeriod": {
 				"fromIncluding": "2026-01-01",
 				"toExcluding": "2028-01-01"
@@ -1220,13 +1241,15 @@
 			"direction": "consumption",
 			"billingPeriod": "P1M",
 			"fixedPrice": {
-				"id": "de0d9505-8623-52de-a47f-3c805acd841e",
-				"name": "Fasta avgifter",
+				"id": "9f8696cb-ccc5-540e-bd8b-25c7035bd1da",
+				"name": "Fast nätavgift och myndighetsavgifter",
+				"description": "Fast nätavgift per år, 20 412 kr exkl. moms 2026 och 21 432 kr exkl. moms 2027, samt tre myndighetsavgifter per år.",
 				"costFunction": "sum(price(c))",
 				"components": [
 					{
-						"id": "dd7614fb-27af-5c2b-9f40-92c682ca505e",
+						"id": "549023d6-a02e-543c-af83-32dff15ba34a",
 						"name": "Fast nätavgift 2026",
+						"description": "Fast nätavgift 20 412 kr/år exkl. moms (25 515 kr/år inkl. moms), gäller 2026-01-01 till 2027-01-01 (till men inte med).",
 						"type": "public",
 						"reference": "main",
 						"validPeriod": {
@@ -1241,8 +1264,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "141aeb0c-c5ad-5188-8408-6fe609c63494",
+						"id": "6bee9475-2876-53d4-9b58-74020989fc36",
 						"name": "Fast nätavgift 2027",
+						"description": "Fast nätavgift 21 432 kr/år exkl. moms (26 790 kr/år inkl. moms), gäller 2027-01-01 till 2028-01-01 (till men inte med).",
 						"type": "public",
 						"reference": "main",
 						"validPeriod": {
@@ -1257,9 +1281,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "35eb5b98-5c33-55a9-a3d9-da4dca3214ea",
+						"id": "936fefa7-1496-5cce-a4c6-1f0024bbec3a",
 						"name": "Elberedskapsavgift",
-						"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+						"description": "Elberedskapsavgift 120 kr/år exkl. moms (150 kr/år inkl. moms). Myndighetsavgift som betalas en gång per år och faktureras på fakturan som avser januari. Sidan för privatpersoner anger 150,00 kr/år inkl. moms. Prissidan anger beloppet utan årtal; i filen gäller det hela perioden.",
 						"type": "public",
 						"reference": "elberedskapsavgift",
 						"validPeriod": {
@@ -1274,9 +1298,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "2bcf21a4-9be4-50f9-9f56-9af8629ec4ec",
+						"id": "c7527e74-6254-533f-a6ee-16ca3380f16d",
 						"name": "Elsäkerhetsavgift",
-						"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+						"description": "Elsäkerhetsavgift 15,54 kr/år exkl. moms (19,425 kr/år inkl. moms). Myndighetsavgift som betalas en gång per år och faktureras på fakturan som avser januari. Sidan för privatpersoner anger 19,42 kr/år inkl. moms. Prissidan anger beloppet utan årtal; i filen gäller det hela perioden.",
 						"type": "public",
 						"reference": "elsakerhetsavgift",
 						"validPeriod": {
@@ -1291,9 +1315,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "23eaf513-0d13-51d4-a3c9-b19f47c6e8d7",
+						"id": "edad0120-0d96-51d4-9d55-f247cc80a7ba",
 						"name": "Nätövervakningsavgift",
-						"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+						"description": "Nätövervakningsavgift 4,35 kr/år exkl. moms (5,4375 kr/år inkl. moms). Myndighetsavgift som betalas en gång per år och faktureras på fakturan som avser januari. Sidan för privatpersoner anger 5,44 kr/år inkl. moms. Prissidan anger beloppet utan årtal; i filen gäller det hela perioden.",
 						"type": "public",
 						"reference": "natovervakningsavgift",
 						"validPeriod": {
@@ -1310,14 +1334,15 @@
 				]
 			},
 			"energyPrice": {
-				"id": "f866422c-b8fc-5da9-82ec-927a16c70484",
+				"id": "f8c297b8-1221-5143-85cd-befe459fe693",
 				"name": "Elöverföring och energiskatt",
+				"description": "Elöverföring 7 öre/kWh exkl. moms, samma pris alla tider och oförändrat mellan 2026 och 2027. Energiskatt tillkommer som egna komponenter.",
 				"costFunction": "sum(energy(c)*price(c))",
 				"components": [
 					{
-						"id": "0ebd26b0-e1b7-5423-a580-23dfd251d514",
+						"id": "82d1f3c0-5106-5429-be2a-c899311ac13d",
 						"name": "Elöverföring",
-						"description": "Elöverföring 7 öre/kWh exkl. moms.",
+						"description": "Elöverföring 7 öre/kWh exkl. moms (8,75 öre/kWh inkl. moms), samma pris alla tider. Priset är detsamma till och med 2026-12-31 och från 2027-01-01 och gäller 2026-01-01 till 2028-01-01 (till men inte med).",
 						"type": "fixed",
 						"reference": "main",
 						"validPeriod": {
@@ -1332,9 +1357,9 @@
 						"unit": "kWh"
 					},
 					{
-						"id": "0144daf1-ca46-5382-863c-fa0e47fd0687",
+						"id": "67c275b2-6da2-5d52-bfa6-c09299a76a7a",
 						"name": "Energiskatt 2026",
-						"description": "Energiskatt 36,00 öre/kWh exkl. moms.",
+						"description": "Statlig energiskatt på el 2026: 36,00 öre/kWh exkl. moms (45,00 öre/kWh inkl. moms), enligt Sundsvall Elnäts prissidor. Skatten fastställs av riksdagen och faktureras av elnätsföretaget; den ingår inte i Sundsvall Elnäts egna avgifter.",
 						"type": "fixed",
 						"reference": "tax",
 						"validPeriod": {
@@ -1349,9 +1374,9 @@
 						"unit": "kWh"
 					},
 					{
-						"id": "968a94f0-cd7f-5a4e-8e03-85fa2aabc532",
+						"id": "cdb5f447-a130-574d-abe1-33d03dbe4aac",
 						"name": "Energiskatt 2027",
-						"description": "Energiskatt 36,20 öre/kWh exkl. moms.",
+						"description": "Statlig energiskatt på el 2027: 36,20 öre/kWh exkl. moms (45,25 öre/kWh inkl. moms), enligt Sundsvall Elnäts prissidor. Skatten fastställs av riksdagen och faktureras av elnätsföretaget; den ingår inte i Sundsvall Elnäts egna avgifter.",
 						"type": "fixed",
 						"reference": "tax",
 						"validPeriod": {
@@ -1368,14 +1393,15 @@
 				]
 			},
 			"powerPrice": {
-				"id": "624aa72f-c73c-5d9a-a83f-37b8e4dc1f2c",
+				"id": "276cc0cc-8498-5d11-8696-c38fa0130237",
 				"name": "Effektavgift",
-				"costFunction": "sum(peak(c)*price(c))",
+				"description": "Aktiv effekt 468 kr/kW och år 2026 och 504 kr/kW och år 2027, samt tillägg under höglasttid 420 kr/kW och år 2026 och 440 kr/kW och år 2027, exkl. moms. Båda beräknas på månadens högsta timmedeleffekt. Till och med 2026-12-31 faktureras de enligt en dagformel och är i filen omräknade till pris per kW och månad; från 2027-01-01 faktureras de som årspriset delat med tolv (aktiv effekt) respektive fem (höglasttid), vilket är exakt det pris per kW och månad som filen anger. Reaktiv effekt: 180 kr/kVAr och år exkl. moms (225 kr inkl. moms) för reaktivt uttag som överstiger 40 % av uppmätt aktiv effekt, beräknat per månad till och med 2026-12-31 som (180 kr x månadens reaktiva överuttag / 365 dagar) x antal dagar i månaden och från 2027-01-01 som 180 kr x månadens reaktiva överuttag / 12.",
+				"costFunction": "sum(power(c)*price(c))",
 				"components": [
 					{
-						"id": "7af0b302-4f8e-5236-b591-a18f6071e32e",
+						"id": "f44cb136-1639-579f-9f8c-4dae0cc56324",
 						"name": "Aktiv effekt 2026",
-						"description": "Årspris 468 kr/kW delat med tolv. Debiteras på månadens högsta timmedeleffekt.",
+						"description": "Aktiv effekt 468 kr/kW och år exkl. moms, gäller 2026-01-01 till 2027-01-01 (till men inte med). Faktureras varje månad på månadens högsta uppmätta timmedeleffekt, alla tider på dygnet, enligt formeln (468 kr x månadens maxeffekt / 365 dagar) x antal dagar i månaden. Priset i filen är årspriset delat med tolv, 39 kr/kW och månad exkl. moms (48,75 kr inkl. moms); den exakta månadskostnaden följer antalet dagar i månaden och avviker därför något.",
 						"type": "peak",
 						"reference": "main",
 						"validPeriod": {
@@ -1397,9 +1423,9 @@
 						}
 					},
 					{
-						"id": "d635fc3a-0fc0-5505-aed0-fa2b0ef1e5ed",
+						"id": "93523378-28c8-51f9-81f5-199e5c221c1e",
 						"name": "Aktiv effekt 2027",
-						"description": "Årspris 504 kr/kW delat med tolv. Debiteras på månadens högsta timmedeleffekt.",
+						"description": "Aktiv effekt 504 kr/kW och år exkl. moms, gäller 2027-01-01 till 2028-01-01 (till men inte med). Faktureras varje månad på månadens högsta uppmätta timmedeleffekt, alla tider på dygnet, enligt formeln 504 kr x månadens maxeffekt / 12. Priset i filen är därmed exakt månadspriset, 42 kr/kW och månad exkl. moms (52,50 kr inkl. moms), lika för alla månader oavsett antal dagar.",
 						"type": "peak",
 						"reference": "main",
 						"validPeriod": {
@@ -1421,9 +1447,9 @@
 						}
 					},
 					{
-						"id": "a5be17cf-0759-5e3c-812e-c08f06982bd5",
+						"id": "76af10f9-2b7d-584c-9c36-90a7df1bbb0e",
 						"name": "Aktiv effekt höglasttid, 2026-01-01 till 2026-04-01",
-						"description": "Årspris 420 kr/kW delat med fem. Höglasttid november-mars, måndag-fredag kl. 06-22.",
+						"description": "Tillägg för aktiv effekt under höglasttid, 420 kr/kW och år exkl. moms, gäller 2026-01-01 till 2026-04-01 (till men inte med). Höglasttid är november-mars, måndag-fredag kl. 06.00-22.00. Faktureras varje månad under höglastperioden på månadens högsta uppmätta timmedeleffekt under höglasttid, enligt formeln (420 kr x månadens maxeffekt under höglasttid / 151 dagar) x antal dagar i månaden. Priset i filen är årspriset delat med höglastperiodens fem månader, 84 kr/kW och månad exkl. moms (105 kr inkl. moms); den exakta månadskostnaden följer antalet dagar i månaden. Klockslagen avser enligt Sundsvall Elnät svensk normaltid.",
 						"type": "peak",
 						"reference": "high",
 						"validPeriod": {
@@ -1462,9 +1488,9 @@
 						]
 					},
 					{
-						"id": "405880cb-de75-5351-accc-7e26823c1d2c",
+						"id": "4e5bf123-71a4-54a8-95dc-fa7f52c856d2",
 						"name": "Aktiv effekt höglasttid, 2026-11-01 till 2027-01-01",
-						"description": "Årspris 420 kr/kW delat med fem. Höglasttid november-mars, måndag-fredag kl. 06-22.",
+						"description": "Tillägg för aktiv effekt under höglasttid, 420 kr/kW och år exkl. moms, gäller 2026-11-01 till 2027-01-01 (till men inte med). Höglasttid är november-mars, måndag-fredag kl. 06.00-22.00. Faktureras varje månad under höglastperioden på månadens högsta uppmätta timmedeleffekt under höglasttid, enligt formeln (420 kr x månadens maxeffekt under höglasttid / 151 dagar) x antal dagar i månaden. Priset i filen är årspriset delat med höglastperiodens fem månader, 84 kr/kW och månad exkl. moms (105 kr inkl. moms); den exakta månadskostnaden följer antalet dagar i månaden. Klockslagen avser enligt Sundsvall Elnät svensk normaltid.",
 						"type": "peak",
 						"reference": "high",
 						"validPeriod": {
@@ -1503,9 +1529,9 @@
 						]
 					},
 					{
-						"id": "52abd4ca-2e88-5145-81fb-e2b7c48cbcc1",
+						"id": "c8648233-1b02-5404-9668-ad02c5fb7ca2",
 						"name": "Aktiv effekt höglasttid, 2027-01-01 till 2027-04-01",
-						"description": "Årspris 440 kr/kW delat med fem. Höglasttid november-mars, måndag-fredag kl. 06-22.",
+						"description": "Tillägg för aktiv effekt under höglasttid, 440 kr/kW och år exkl. moms, gäller 2027-01-01 till 2027-04-01 (till men inte med). Höglasttid är november-mars, måndag-fredag kl. 06.00-22.00. Faktureras varje månad under höglastperioden på månadens högsta uppmätta timmedeleffekt under höglasttid, enligt formeln 440 kr x månadens maxeffekt under höglasttid / 5. Priset i filen är därmed exakt månadspriset, 88 kr/kW och månad exkl. moms (110 kr inkl. moms), lika för alla fem månader oavsett antal dagar. Klockslagen avser enligt Sundsvall Elnät svensk normaltid.",
 						"type": "peak",
 						"reference": "high",
 						"validPeriod": {
@@ -1544,9 +1570,9 @@
 						]
 					},
 					{
-						"id": "bbf694cc-b7f5-5d05-8555-a516003d3ca9",
+						"id": "5e4462a2-a073-5097-a1b4-24e23cafc57f",
 						"name": "Aktiv effekt höglasttid, 2027-11-01 till 2028-01-01",
-						"description": "Årspris 440 kr/kW delat med fem. Höglasttid november-mars, måndag-fredag kl. 06-22.",
+						"description": "Tillägg för aktiv effekt under höglasttid, 440 kr/kW och år exkl. moms, gäller 2027-11-01 till 2028-01-01 (till men inte med). Höglasttid är november-mars, måndag-fredag kl. 06.00-22.00. Faktureras varje månad under höglastperioden på månadens högsta uppmätta timmedeleffekt under höglasttid, enligt formeln 440 kr x månadens maxeffekt under höglasttid / 5. Priset i filen är därmed exakt månadspriset, 88 kr/kW och månad exkl. moms (110 kr inkl. moms), lika för alla fem månader oavsett antal dagar. Klockslagen avser enligt Sundsvall Elnät svensk normaltid.",
 						"type": "peak",
 						"reference": "high",
 						"validPeriod": {
@@ -1588,10 +1614,10 @@
 			}
 		},
 		{
-			"id": "3cc48819-1222-5927-956b-73cea420c223",
+			"id": "5f23b328-eead-5b56-9ed0-b7d3d3b4cc49",
 			"name": "Effektabonnemang högspänning 11 kV",
-			"description": "Effektabonnemang för anslutning på högspänning 11 kV. Reaktiv effekt: 108 kr/kVAr och år för uttag över 30 % av aktiv effekt (kan inte uttryckas som priskomponent).",
-			"published": "2026-11-27T10:30:00+01:00",
+			"description": "Effektabonnemang på högspänning 11 kV. Fast avgift per år, elöverföring per kWh, effektavgift på månadens högsta timmedeleffekt och ett tillägg på månadens högsta timmedeleffekt under höglasttid (november-mars, måndag-fredag kl. 06-22). Reaktiv effekt: 108 kr/kVAr och år exkl. moms (135 kr inkl. moms) för reaktivt uttag som överstiger 30 % av uppmätt aktiv effekt, beräknat per månad till och med 2026-12-31 som (108 kr x månadens reaktiva överuttag / 365 dagar) x antal dagar i månaden och från 2027-01-01 som 108 kr x månadens reaktiva överuttag / 12. Avgiften för reaktiv effekt kan inte uttryckas som priskomponent i formatet och anges bara i text. Från 2027-01-01 beräknas effektavgiften per månad som årspriset delat med tolv och tillägget under höglasttid som årspriset delat med fem, utan hänsyn till antal dagar i månaden. Myndighetsavgifterna (elberedskapsavgift, elsäkerhetsavgift och nätövervakningsavgift) ingår inte i den fasta avgiften och ligger som egna komponenter. Priserna är de som Sundsvall Elnät publicerar: priser till och med 2026-12-31 och priser från 2027-01-01. Slutdatumet 2028-01-01 är tekniskt; 2027 års priser gäller tills vidare.",
+			"published": "2026-12-08T08:05:00+01:00",
 			"validPeriod": {
 				"fromIncluding": "2026-01-01",
 				"toExcluding": "2028-01-01"
@@ -1599,17 +1625,19 @@
 			"timeZone": "Europe/Stockholm",
 			"companyName": "Sundsvall Elnät AB",
 			"companyOrgNo": "556502-7223",
-			"product": "natavgift.effekt.hsp",
+			"product": "natavgift.effekt.hsp11kv",
 			"direction": "consumption",
 			"billingPeriod": "P1M",
 			"fixedPrice": {
-				"id": "db3e12af-f784-5185-a5e7-c4d96ee1f351",
-				"name": "Fasta avgifter",
+				"id": "aea3d5d6-4322-5bd1-a9eb-053adf61f3b9",
+				"name": "Fast avgift och myndighetsavgifter",
+				"description": "Fast avgift per år, 27 468 kr exkl. moms 2026 och 28 500 kr exkl. moms 2027, samt tre myndighetsavgifter per år.",
 				"costFunction": "sum(price(c))",
 				"components": [
 					{
-						"id": "7c5669b1-269d-5392-8b59-67f384f27485",
+						"id": "51bc02b7-0a10-5f32-9238-e2ec164f8e8d",
 						"name": "Fast avgift 2026",
+						"description": "Fast avgift 27 468 kr/år exkl. moms (34 335 kr/år inkl. moms), gäller 2026-01-01 till 2027-01-01 (till men inte med).",
 						"type": "public",
 						"reference": "main",
 						"validPeriod": {
@@ -1624,8 +1652,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "9bceb86c-d984-5cda-b48c-480fe586f51d",
+						"id": "a4b83601-fa16-51be-bd3b-09a8ab48528c",
 						"name": "Fast avgift 2027",
+						"description": "Fast avgift 28 500 kr/år exkl. moms (35 625 kr/år inkl. moms), gäller 2027-01-01 till 2028-01-01 (till men inte med).",
 						"type": "public",
 						"reference": "main",
 						"validPeriod": {
@@ -1640,9 +1669,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "361e250c-7c09-5d47-af63-66b2a900b027",
+						"id": "9a2fe177-1aae-5db5-be10-178d27fcf921",
 						"name": "Elberedskapsavgift",
-						"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+						"description": "Elberedskapsavgift 6 592 kr/år exkl. moms (8 240 kr/år inkl. moms). Myndighetsavgift som betalas en gång per år och faktureras på fakturan som avser januari. Prissidan anger beloppet utan årtal; i filen gäller det hela perioden.",
 						"type": "public",
 						"reference": "elberedskapsavgift",
 						"validPeriod": {
@@ -1657,9 +1686,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "2f2652b8-6bc5-52e4-80b0-47b48374143c",
+						"id": "d8c45d91-d2b4-5f8c-a7da-b47c2ec3c919",
 						"name": "Elsäkerhetsavgift",
-						"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+						"description": "Elsäkerhetsavgift 1 267 kr/år exkl. moms (1 583,75 kr/år inkl. moms). Myndighetsavgift som betalas en gång per år och faktureras på fakturan som avser januari. Prissidan anger beloppet utan årtal; i filen gäller det hela perioden.",
 						"type": "public",
 						"reference": "elsakerhetsavgift",
 						"validPeriod": {
@@ -1674,9 +1703,9 @@
 						"pricedPeriod": "P1Y"
 					},
 					{
-						"id": "53a60f20-ca39-5f7c-bde3-1809d062ad87",
+						"id": "b5256a7a-21ae-5be6-840f-dd560210de63",
 						"name": "Nätövervakningsavgift",
-						"description": "Myndighetsavgift. Faktureras på fakturan som avser januari.",
+						"description": "Nätövervakningsavgift 870 kr/år exkl. moms (1 087,5 kr/år inkl. moms). Myndighetsavgift som betalas en gång per år och faktureras på fakturan som avser januari. Prissidan anger beloppet utan årtal; i filen gäller det hela perioden.",
 						"type": "public",
 						"reference": "natovervakningsavgift",
 						"validPeriod": {
@@ -1693,14 +1722,15 @@
 				]
 			},
 			"energyPrice": {
-				"id": "432e7798-b6d9-5ce9-ac6a-234c6ec26cfb",
+				"id": "a2c339bc-f694-5edc-a2c9-9491c08063b9",
 				"name": "Elöverföring och energiskatt",
+				"description": "Elöverföring 3,9 öre/kWh exkl. moms, samma pris alla tider och oförändrat mellan 2026 och 2027. Energiskatt tillkommer som egna komponenter.",
 				"costFunction": "sum(energy(c)*price(c))",
 				"components": [
 					{
-						"id": "2743f325-27d0-54eb-88d4-5d9e76898b3d",
+						"id": "bc049972-71ba-56dc-9afb-5694ded1f481",
 						"name": "Elöverföring",
-						"description": "Elöverföring 3,90 öre/kWh exkl. moms.",
+						"description": "Elöverföring 3,9 öre/kWh exkl. moms (4,875 öre/kWh inkl. moms), samma pris alla tider. Priset är detsamma till och med 2026-12-31 och från 2027-01-01 och gäller 2026-01-01 till 2028-01-01 (till men inte med).",
 						"type": "fixed",
 						"reference": "main",
 						"validPeriod": {
@@ -1715,9 +1745,9 @@
 						"unit": "kWh"
 					},
 					{
-						"id": "6bd43a82-3cd6-5829-a90c-67e449c0edd2",
+						"id": "f275f21f-0bac-562c-8d52-6705369a650f",
 						"name": "Energiskatt 2026",
-						"description": "Energiskatt 36,00 öre/kWh exkl. moms.",
+						"description": "Statlig energiskatt på el 2026: 36,00 öre/kWh exkl. moms (45,00 öre/kWh inkl. moms), enligt Sundsvall Elnäts prissidor. Skatten fastställs av riksdagen och faktureras av elnätsföretaget; den ingår inte i Sundsvall Elnäts egna avgifter.",
 						"type": "fixed",
 						"reference": "tax",
 						"validPeriod": {
@@ -1732,9 +1762,9 @@
 						"unit": "kWh"
 					},
 					{
-						"id": "d60f283d-5114-5000-9853-c6c1fb181052",
+						"id": "1592a2fe-155b-59c0-ba1e-e3f5197ef425",
 						"name": "Energiskatt 2027",
-						"description": "Energiskatt 36,20 öre/kWh exkl. moms.",
+						"description": "Statlig energiskatt på el 2027: 36,20 öre/kWh exkl. moms (45,25 öre/kWh inkl. moms), enligt Sundsvall Elnäts prissidor. Skatten fastställs av riksdagen och faktureras av elnätsföretaget; den ingår inte i Sundsvall Elnäts egna avgifter.",
 						"type": "fixed",
 						"reference": "tax",
 						"validPeriod": {
@@ -1751,14 +1781,15 @@
 				]
 			},
 			"powerPrice": {
-				"id": "c198c516-e94d-5129-bbfd-6f0158492b64",
+				"id": "3e8d3713-de3a-518c-9826-4a730133f8ed",
 				"name": "Effektavgift",
-				"costFunction": "sum(peak(c)*price(c))",
+				"description": "Aktiv effekt 336 kr/kW och år 2026 och 366 kr/kW och år 2027, samt tillägg under höglasttid 370 kr/kW och år 2026 och 385 kr/kW och år 2027, exkl. moms. Båda beräknas på månadens högsta timmedeleffekt. Till och med 2026-12-31 faktureras de enligt en dagformel och är i filen omräknade till pris per kW och månad; från 2027-01-01 faktureras de som årspriset delat med tolv (aktiv effekt) respektive fem (höglasttid), vilket är exakt det pris per kW och månad som filen anger. Reaktiv effekt: 108 kr/kVAr och år exkl. moms (135 kr inkl. moms) för reaktivt uttag som överstiger 30 % av uppmätt aktiv effekt, beräknat per månad till och med 2026-12-31 som (108 kr x månadens reaktiva överuttag / 365 dagar) x antal dagar i månaden och från 2027-01-01 som 108 kr x månadens reaktiva överuttag / 12.",
+				"costFunction": "sum(power(c)*price(c))",
 				"components": [
 					{
-						"id": "8ae51d13-d348-594b-9dda-d775185a8272",
+						"id": "04c00dab-96c0-5249-9378-13dfcef1ab01",
 						"name": "Aktiv effekt 2026",
-						"description": "Årspris 336 kr/kW delat med tolv. Debiteras på månadens högsta timmedeleffekt.",
+						"description": "Aktiv effekt 336 kr/kW och år exkl. moms, gäller 2026-01-01 till 2027-01-01 (till men inte med). Faktureras varje månad på månadens högsta uppmätta timmedeleffekt, alla tider på dygnet, enligt formeln (336 kr x månadens maxeffekt / 365 dagar) x antal dagar i månaden. Priset i filen är årspriset delat med tolv, 28 kr/kW och månad exkl. moms (35 kr inkl. moms); den exakta månadskostnaden följer antalet dagar i månaden och avviker därför något.",
 						"type": "peak",
 						"reference": "main",
 						"validPeriod": {
@@ -1780,9 +1811,9 @@
 						}
 					},
 					{
-						"id": "0a83a54e-9a87-5c00-bf1f-725548de3467",
+						"id": "6608c738-79e7-5291-96eb-8cde2a3c7aea",
 						"name": "Aktiv effekt 2027",
-						"description": "Årspris 366 kr/kW delat med tolv. Debiteras på månadens högsta timmedeleffekt.",
+						"description": "Aktiv effekt 366 kr/kW och år exkl. moms, gäller 2027-01-01 till 2028-01-01 (till men inte med). Faktureras varje månad på månadens högsta uppmätta timmedeleffekt, alla tider på dygnet, enligt formeln 366 kr x månadens maxeffekt / 12. Priset i filen är därmed exakt månadspriset, 30,50 kr/kW och månad exkl. moms (38,125 kr inkl. moms), lika för alla månader oavsett antal dagar.",
 						"type": "peak",
 						"reference": "main",
 						"validPeriod": {
@@ -1804,9 +1835,9 @@
 						}
 					},
 					{
-						"id": "c682925c-e925-5a8f-9f38-6e0a2538dee1",
+						"id": "e45ad883-e2a7-5019-ab85-9922253be1e8",
 						"name": "Aktiv effekt höglasttid, 2026-01-01 till 2026-04-01",
-						"description": "Årspris 370 kr/kW delat med fem. Höglasttid november-mars, måndag-fredag kl. 06-22.",
+						"description": "Tillägg för aktiv effekt under höglasttid, 370 kr/kW och år exkl. moms, gäller 2026-01-01 till 2026-04-01 (till men inte med). Höglasttid är november-mars, måndag-fredag kl. 06.00-22.00. Faktureras varje månad under höglastperioden på månadens högsta uppmätta timmedeleffekt under höglasttid, enligt formeln (370 kr x månadens maxeffekt under höglasttid / 151 dagar) x antal dagar i månaden. Priset i filen är årspriset delat med höglastperiodens fem månader, 74 kr/kW och månad exkl. moms (92,50 kr inkl. moms); den exakta månadskostnaden följer antalet dagar i månaden. Klockslagen avser enligt Sundsvall Elnät svensk normaltid.",
 						"type": "peak",
 						"reference": "high",
 						"validPeriod": {
@@ -1845,9 +1876,9 @@
 						]
 					},
 					{
-						"id": "a9bd4c0e-3993-58d5-8b85-b8b652686efa",
+						"id": "95ddde78-5f2d-518f-b31b-35f8aa215d1a",
 						"name": "Aktiv effekt höglasttid, 2026-11-01 till 2027-01-01",
-						"description": "Årspris 370 kr/kW delat med fem. Höglasttid november-mars, måndag-fredag kl. 06-22.",
+						"description": "Tillägg för aktiv effekt under höglasttid, 370 kr/kW och år exkl. moms, gäller 2026-11-01 till 2027-01-01 (till men inte med). Höglasttid är november-mars, måndag-fredag kl. 06.00-22.00. Faktureras varje månad under höglastperioden på månadens högsta uppmätta timmedeleffekt under höglasttid, enligt formeln (370 kr x månadens maxeffekt under höglasttid / 151 dagar) x antal dagar i månaden. Priset i filen är årspriset delat med höglastperiodens fem månader, 74 kr/kW och månad exkl. moms (92,50 kr inkl. moms); den exakta månadskostnaden följer antalet dagar i månaden. Klockslagen avser enligt Sundsvall Elnät svensk normaltid.",
 						"type": "peak",
 						"reference": "high",
 						"validPeriod": {
@@ -1886,9 +1917,9 @@
 						]
 					},
 					{
-						"id": "e34192f8-61df-5caa-9057-66daec2beb49",
+						"id": "c6e586ce-825f-58c9-b5f5-275399426b71",
 						"name": "Aktiv effekt höglasttid, 2027-01-01 till 2027-04-01",
-						"description": "Årspris 385 kr/kW delat med fem. Höglasttid november-mars, måndag-fredag kl. 06-22.",
+						"description": "Tillägg för aktiv effekt under höglasttid, 385 kr/kW och år exkl. moms, gäller 2027-01-01 till 2027-04-01 (till men inte med). Höglasttid är november-mars, måndag-fredag kl. 06.00-22.00. Faktureras varje månad under höglastperioden på månadens högsta uppmätta timmedeleffekt under höglasttid, enligt formeln 385 kr x månadens maxeffekt under höglasttid / 5. Priset i filen är därmed exakt månadspriset, 77 kr/kW och månad exkl. moms (96,25 kr inkl. moms), lika för alla fem månader oavsett antal dagar. Klockslagen avser enligt Sundsvall Elnät svensk normaltid.",
 						"type": "peak",
 						"reference": "high",
 						"validPeriod": {
@@ -1927,9 +1958,9 @@
 						]
 					},
 					{
-						"id": "8337e027-eaec-5c84-a144-23554b3d399d",
+						"id": "3aaf5a1b-870c-55b4-83e9-a60029bbb644",
 						"name": "Aktiv effekt höglasttid, 2027-11-01 till 2028-01-01",
-						"description": "Årspris 385 kr/kW delat med fem. Höglasttid november-mars, måndag-fredag kl. 06-22.",
+						"description": "Tillägg för aktiv effekt under höglasttid, 385 kr/kW och år exkl. moms, gäller 2027-11-01 till 2028-01-01 (till men inte med). Höglasttid är november-mars, måndag-fredag kl. 06.00-22.00. Faktureras varje månad under höglastperioden på månadens högsta uppmätta timmedeleffekt under höglasttid, enligt formeln 385 kr x månadens maxeffekt under höglasttid / 5. Priset i filen är därmed exakt månadspriset, 77 kr/kW och månad exkl. moms (96,25 kr inkl. moms), lika för alla fem månader oavsett antal dagar. Klockslagen avser enligt Sundsvall Elnät svensk normaltid.",
 						"type": "peak",
 						"reference": "high",
 						"validPeriod": {
@@ -1971,9 +2002,9 @@
 			}
 		},
 		{
-			"id": "4dcaa5dd-05a2-595a-b1cc-79c0c0de0938",
-			"name": "Inmatning säkring högst 63 A och effekt högst 43,5 kW",
-			"description": "Tariff för inmatning (produktion) av el till elnätet.",
+			"id": "ba72e952-bb87-5f7e-af09-a851901bab4f",
+			"name": "Inmatning, säkring högst 63 A och effekt högst 43,5 kW",
+			"description": "Elproduktion med säkring högst 63 A och effekt högst 43,5 kW, en mätare. Ingen fast avgift. Producenten får nyttoersättning per inmatad kWh. Sundsvall Elnät anger nyttoersättningen till \"för närvarande 1,2 öre/kWh\" utan uppgift om moms; i filen tolkas beloppet som exkl. moms (1,5 öre/kWh inkl. moms). Uppgifterna gäller i filen från 2026-11-01, början på den månad då de lästes, till 2027-01-01; priser för 2027 var inte publicerade när filen skapades.",
 			"published": "2026-11-27T10:30:00+01:00",
 			"validPeriod": {
 				"fromIncluding": "2026-11-01",
@@ -1982,24 +2013,44 @@
 			"timeZone": "Europe/Stockholm",
 			"companyName": "Sundsvall Elnät AB",
 			"companyOrgNo": "556502-7223",
-			"product": "inmatning.mikro",
+			"product": "natavgift.produktion.max63a",
 			"direction": "production",
 			"billingPeriod": "P1M",
 			"fixedPrice": {
-				"id": "6744215f-6fa9-5a80-abaa-72f1b54238db",
-				"name": "Fasta avgifter",
+				"id": "91f9bb8d-216c-575d-9302-b78f45182de8",
+				"name": "Fast avgift inmatning",
+				"description": "Fast avgift per år för elproducenter: 0 kr exkl. moms.",
 				"costFunction": "sum(price(c))",
-				"components": []
+				"components": [
+					{
+						"id": "ede6d187-49e5-5368-9955-6131fe03cf56",
+						"name": "Fast avgift per år",
+						"description": "Fast avgift 0 kr/år exkl. moms (0 kr/år inkl. moms).",
+						"type": "public",
+						"reference": "main",
+						"validPeriod": {
+							"fromIncluding": "2026-11-01",
+							"toExcluding": "2027-01-01"
+						},
+						"price": {
+							"priceExVat": 0,
+							"priceIncVat": 0,
+							"currency": "SEK"
+						},
+						"pricedPeriod": "P1Y"
+					}
+				]
 			},
 			"energyPrice": {
-				"id": "4033097a-779e-5947-b8ac-2d31bd434168",
-				"name": "Elöverföring och energiskatt",
+				"id": "f7a1bde5-ee8d-5af1-a2b7-ae90e534e27a",
+				"name": "Nyttoersättning",
+				"description": "Nyttoersättning som Sundsvall Elnät betalar per inmatad kWh, 1,2 öre/kWh. Negativt pris eftersom beloppet betalas ut. Ingen energiskatt på inmatad el.",
 				"costFunction": "sum(energy(c)*price(c))",
 				"components": [
 					{
-						"id": "2319f9fa-3dac-5276-bece-6cb03fafaa5a",
+						"id": "026b42e5-a4a4-5937-8657-ac8ab8005dda",
 						"name": "Nyttoersättning",
-						"description": "Nyttoersättning 1,2 öre/kWh, betalas ut till producenten (negativt pris). Tolkad som exkl. moms.",
+						"description": "Nyttoersättning 1,2 öre per inmatad kWh, tolkat som exkl. moms (1,5 öre/kWh inkl. moms). Negativt pris eftersom beloppet betalas ut till producenten.",
 						"type": "fixed",
 						"reference": "main",
 						"validPeriod": {
@@ -2016,16 +2067,17 @@
 				]
 			},
 			"powerPrice": {
-				"id": "a02fbb16-c87c-56b8-bb89-e9c09300bb6a",
+				"id": "7ba38f47-da34-59c3-ab7c-3a5f197cd923",
 				"name": "Effektavgift",
-				"costFunction": "sum(peak(c)*price(c))",
+				"description": "Ingen effektavgift för inmatning.",
+				"costFunction": "0",
 				"components": []
 			}
 		},
 		{
-			"id": "ac97bbb2-8c19-58d0-afa9-5e8d30bc3499",
-			"name": "Inmatning effekt 43,5-1 500 kW",
-			"description": "Tariff för inmatning (produktion) av el till elnätet.",
+			"id": "aa482d47-7d7b-54f1-b059-babceec775b7",
+			"name": "Inmatning, effekt 43,5-1 500 kW",
+			"description": "Elproduktion med effekt 43,5 kW till 1 500 kW, en eller två mätare. Fast avgift 1 450 kr per år exkl. moms. Producenten får nyttoersättning per inmatad kWh. Sundsvall Elnät anger nyttoersättningen till \"för närvarande 1,2 öre/kWh\" utan uppgift om moms; i filen tolkas beloppet som exkl. moms (1,5 öre/kWh inkl. moms). Uppgifterna gäller i filen från 2026-11-01, början på den månad då de lästes, till 2027-01-01; priser för 2027 var inte publicerade när filen skapades.",
 			"published": "2026-11-27T10:30:00+01:00",
 			"validPeriod": {
 				"fromIncluding": "2026-11-01",
@@ -2034,17 +2086,19 @@
 			"timeZone": "Europe/Stockholm",
 			"companyName": "Sundsvall Elnät AB",
 			"companyOrgNo": "556502-7223",
-			"product": "inmatning.effekt",
+			"product": "natavgift.produktion.over43kw",
 			"direction": "production",
 			"billingPeriod": "P1M",
 			"fixedPrice": {
-				"id": "c584145a-b9ce-5886-b7f9-cc961cef1da4",
-				"name": "Fasta avgifter",
+				"id": "47af01a3-9ed0-5657-8a96-76fc6cc3fbf4",
+				"name": "Fast avgift inmatning",
+				"description": "Fast avgift per år för elproducenter: 1 450 kr exkl. moms.",
 				"costFunction": "sum(price(c))",
 				"components": [
 					{
-						"id": "8a49e247-e43f-51f6-a790-70ebf9da8855",
-						"name": "Fast avgift",
+						"id": "9b7ad149-1c78-53e8-a050-5febee174c14",
+						"name": "Fast avgift per år",
+						"description": "Fast avgift 1 450 kr/år exkl. moms (1 812,50 kr/år inkl. moms).",
 						"type": "public",
 						"reference": "main",
 						"validPeriod": {
@@ -2061,14 +2115,15 @@
 				]
 			},
 			"energyPrice": {
-				"id": "9d552cce-67f0-5030-b3f8-85eb7ead8c0f",
-				"name": "Elöverföring och energiskatt",
+				"id": "43f50fec-cc80-5ee9-b907-282b2059ac02",
+				"name": "Nyttoersättning",
+				"description": "Nyttoersättning som Sundsvall Elnät betalar per inmatad kWh, 1,2 öre/kWh. Negativt pris eftersom beloppet betalas ut. Ingen energiskatt på inmatad el.",
 				"costFunction": "sum(energy(c)*price(c))",
 				"components": [
 					{
-						"id": "3c3a1b72-35c2-5584-a973-6216c7ddae55",
+						"id": "44f6aeb2-d7b4-5292-8fb2-20737946df23",
 						"name": "Nyttoersättning",
-						"description": "Nyttoersättning 1,2 öre/kWh, betalas ut till producenten (negativt pris). Tolkad som exkl. moms.",
+						"description": "Nyttoersättning 1,2 öre per inmatad kWh, tolkat som exkl. moms (1,5 öre/kWh inkl. moms). Negativt pris eftersom beloppet betalas ut till producenten.",
 						"type": "fixed",
 						"reference": "main",
 						"validPeriod": {
@@ -2085,9 +2140,10 @@
 				]
 			},
 			"powerPrice": {
-				"id": "6e03e1cb-0a77-533a-afeb-86ebf804f110",
+				"id": "0264941f-733d-59b7-8169-68cd1463472f",
 				"name": "Effektavgift",
-				"costFunction": "sum(peak(c)*price(c))",
+				"description": "Ingen effektavgift för inmatning.",
+				"costFunction": "0",
 				"components": []
 			}
 		}

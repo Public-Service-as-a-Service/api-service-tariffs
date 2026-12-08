@@ -2,7 +2,7 @@
 	"name": "Grid Tariff API",
 	"apiVersion": "0.4.0",
 	"implementationVersion": "0.4.0-r1",
-	"tariffDataLastUpdated": "2026-11-27T10:30:00+01:00",
+	"tariffDataLastUpdated": "2026-12-08T10:30:00+01:00",
 	"operator": "Sundsvall Elnät AB",
 	"timeZone": "Europe/Stockholm"
 }

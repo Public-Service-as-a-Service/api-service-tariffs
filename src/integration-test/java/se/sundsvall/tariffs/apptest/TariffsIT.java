@@ -44,7 +44,7 @@ class TariffsIT extends AbstractAppTest {
 	@Test
 	void test03_getTariffById() {
 		setupCall()
-			.withServicePath(BASE_PATH + "/tariffs/a8855fe8-775d-5041-beae-5aeb0ddfdd34")
+			.withServicePath(BASE_PATH + "/tariffs/90ca9717-5c08-52ee-988f-65a225067623")
 			.withHttpMethod(HttpMethod.GET)
 			.withExpectedResponseStatus(OK)
 			.withExpectedResponse("response.json")
