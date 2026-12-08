@@ -25,7 +25,7 @@ class TariffDataRepositoryTest {
 		assertThat(repository.getTariffs().tariffs()).hasSize(11);
 		assertThat(repository.getTariffs().calendarPatterns()).hasSize(1);
 
-		final var tariff = repository.findTariffById("A8855FE8-775D-5041-BEAE-5AEB0DDFDD34");
+		final var tariff = repository.findTariffById("90CA9717-5C08-52EE-988F-65A225067623");
 		assertThat(tariff).hasValueSatisfying(t -> {
 			assertThat(t.name()).isEqualTo("Säkringsabonnemang 16 A");
 			assertThat(t.fixedPrice().components().getFirst().price().priceIncVat()).isEqualByComparingTo(new BigDecimal("5188.75"));

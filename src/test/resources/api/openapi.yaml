@@ -99,7 +99,7 @@ paths:
         required: true
         schema:
           type: string
-        example: a8855fe8-775d-5041-beae-5aeb0ddfdd34
+        example: 90ca9717-5c08-52ee-988f-65a225067623
       responses:
         "200":
           description: Single grid tariff object.

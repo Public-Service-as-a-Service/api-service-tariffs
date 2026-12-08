@@ -23,11 +23,11 @@ class ModelTest {
 	@Test
 	void tariffsSearchRequestAndResponse() {
 		final var request = new TariffsSearchRequest(List.of("735999109000000006"));
-		final var mapping = new TariffMapping("a8855fe8-775d-5041-beae-5aeb0ddfdd34", List.of("735999109000000006"));
+		final var mapping = new TariffMapping("90ca9717-5c08-52ee-988f-65a225067623", List.of("735999109000000006"));
 		final var response = new TariffsSearchResponse(List.of(), List.of(mapping));
 
 		assertThat(request.meteringPointIds()).containsExactly("735999109000000006");
-		assertThat(mapping.tariffId()).isEqualTo("a8855fe8-775d-5041-beae-5aeb0ddfdd34");
+		assertThat(mapping.tariffId()).isEqualTo("90ca9717-5c08-52ee-988f-65a225067623");
 		assertThat(mapping.meteringPointIds()).containsExactly("735999109000000006");
 		assertThat(response.tariffs()).isEmpty();
 		assertThat(response.mappings()).containsExactly(mapping);

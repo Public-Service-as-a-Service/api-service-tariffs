@@ -57,7 +57,7 @@ class TariffResource {
 	})
 	ResponseEntity<TariffResponse> getTariffById(
 		@Parameter(name = "municipalityId", description = "Municipality id", example = "2281") @PathVariable @ValidMunicipalityId final String municipalityId,
-		@Parameter(name = "id", description = "Unique identifier for a tariff", example = "a8855fe8-775d-5041-beae-5aeb0ddfdd34") @PathVariable @ValidUuid final String id) {
+		@Parameter(name = "id", description = "Unique identifier for a tariff", example = "90ca9717-5c08-52ee-988f-65a225067623") @PathVariable @ValidUuid final String id) {
 		return cached(tariffService.getTariff(id));
 	}
 

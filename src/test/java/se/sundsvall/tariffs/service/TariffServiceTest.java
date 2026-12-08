@@ -25,7 +25,7 @@ import static org.springframework.http.HttpStatus.NOT_FOUND;
 @ExtendWith(MockitoExtension.class)
 class TariffServiceTest {
 
-	private static final String TARIFF_ID = "a8855fe8-775d-5041-beae-5aeb0ddfdd34";
+	private static final String TARIFF_ID = "90ca9717-5c08-52ee-988f-65a225067623";
 
 	@Mock
 	private TariffDataRepository tariffDataRepositoryMock;
