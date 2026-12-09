@@ -9,11 +9,9 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import se.sundsvall.dept44.common.validators.annotation.ValidMunicipalityId;
 import se.sundsvall.tariffs.api.model.ProblemDetails;
 
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
@@ -21,7 +19,7 @@ import static se.sundsvall.tariffs.api.exception.TariffApiException.notImplement
 
 @RestController
 @Validated
-@RequestMapping("/{municipalityId}/prices")
+@RequestMapping("/prices")
 @Tag(name = "Price", description = "Price operations")
 class PriceResource {
 
@@ -30,7 +28,6 @@ class PriceResource {
 		@ApiResponse(responseCode = "501", description = "Not Implemented", content = @Content(mediaType = APPLICATION_JSON_VALUE, schema = @Schema(implementation = ProblemDetails.class)))
 	})
 	ResponseEntity<Void> getPrices(
-		@Parameter(name = "municipalityId", description = "Municipality id", example = "2281") @PathVariable @ValidMunicipalityId final String municipalityId,
 		@Parameter(description = "A price component id.") @RequestParam(required = false) final String componentId,
 		@Parameter(description = "The product defined in the parent tariff object of the power price component.") @RequestParam(required = false) final String product,
 		@Parameter(description = "Get all defined prices for the given date.") @RequestParam(required = false) final String date,

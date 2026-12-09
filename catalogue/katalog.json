@@ -4,6 +4,6 @@
   "meteringPointIdTo": "735999109999999992",
   "companyName": "Sundsvall Elnät AB",
   "companyOrgNo": "556502-7223",
-  "apiUrl": "FYLL_I_BAS_URL",
+  "apiUrl": "https://eltariff.sundsvallelnat.se/api",
   "userDocUrlOrEmail": "FYLL_I_URL_ELLER_E-POST"
 }

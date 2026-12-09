@@ -1,0 +1,14 @@
+services:
+  api-service-tariffs:
+    image: ghcr.io/public-service-as-a-service/api-service-tariffs:latest
+    container_name: api-service-tariffs
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health
+    networks:
+      - tariffs
+
+networks:
+  tariffs:
+    name: tariffs

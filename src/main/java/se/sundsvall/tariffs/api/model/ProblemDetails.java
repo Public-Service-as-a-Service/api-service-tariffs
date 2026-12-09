@@ -16,5 +16,5 @@ public record ProblemDetails(
 
 	@Schema(description = "A detailed message explaining the error.", example = "The request method is not yet implemented on this server.") String detail,
 
-	@Schema(description = "The called path.", example = "/2281/prices") String instance) {
+	@Schema(description = "The called path.", example = "/api/prices") String instance) {
 }
