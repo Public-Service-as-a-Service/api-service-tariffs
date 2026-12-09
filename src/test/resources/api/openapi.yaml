@@ -7,7 +7,7 @@ info:
     url: https://opensource.org/licenses/MIT
   version: "1.0"
 servers:
-- url: http://localhost:41535
+- url: http://localhost:64639/api
   description: Generated server url
 tags:
 - name: Information
@@ -17,21 +17,13 @@ tags:
 - name: Price
   description: Price operations
 paths:
-  /{municipalityId}/tariffs/search:
+  /tariffs/search:
     post:
       tags:
       - Tariff
       summary: Search for grid tariffs matching provided search parameters.
       description: "Not implemented by this server, always responds with 501 Not Implemented."
       operationId: SearchTariffs
-      parameters:
-      - name: municipalityId
-        in: path
-        description: Municipality id
-        required: true
-        schema:
-          type: string
-        example: 2281
       requestBody:
         content:
           application/json:
@@ -51,21 +43,13 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ProblemDetails"
-  /{municipalityId}/tariffs:
+  /tariffs:
     get:
       tags:
       - Tariff
       summary: Get a collection of publicly available tariffs for the DSO without
         any customer data.
       operationId: GetTariffs
-      parameters:
-      - name: municipalityId
-        in: path
-        description: Municipality id
-        required: true
-        schema:
-          type: string
-        example: 2281
       responses:
         "200":
           description: All publicly available tariffs without any customer data.
@@ -79,20 +63,13 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ProblemDetails"
-  /{municipalityId}/tariffs/{id}:
+  /tariffs/{id}:
     get:
       tags:
       - Tariff
       summary: Get grid tariff for the provided id.
       operationId: GetTariffById
       parameters:
-      - name: municipalityId
-        in: path
-        description: Municipality id
-        required: true
-        schema:
-          type: string
-        example: 2281
       - name: id
         in: path
         description: Unique identifier for a tariff
@@ -119,7 +96,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ProblemDetails"
-  /{municipalityId}/prices:
+  /prices:
     get:
       tags:
       - Price
@@ -127,13 +104,6 @@ paths:
       description: "Not implemented by this server, always responds with 501 Not Implemented."
       operationId: GetPrices
       parameters:
-      - name: municipalityId
-        in: path
-        description: Municipality id
-        required: true
-        schema:
-          type: string
-        example: 2281
       - name: componentId
         in: query
         description: A price component id.
@@ -172,20 +142,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ProblemDetails"
-  /{municipalityId}/info:
+  /info:
     get:
       tags:
       - Information
       summary: Get information about the API implementation.
       operationId: GetInfo
-      parameters:
-      - name: municipalityId
-        in: path
-        description: Municipality id
-        required: true
-        schema:
-          type: string
-        example: 2281
       responses:
         "200":
           description: Information about the API implementation.
@@ -238,7 +200,7 @@ components:
         instance:
           type: string
           description: The called path.
-          example: /2281/prices
+          example: /api/prices
       required:
       - status
       - title

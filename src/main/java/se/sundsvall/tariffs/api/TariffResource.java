@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import se.sundsvall.dept44.common.validators.annotation.ValidMunicipalityId;
 import se.sundsvall.dept44.common.validators.annotation.ValidUuid;
 import se.sundsvall.tariffs.api.model.ProblemDetails;
 import se.sundsvall.tariffs.api.model.TariffResponse;
@@ -29,7 +28,7 @@ import static se.sundsvall.tariffs.api.exception.TariffApiException.notImplement
 
 @RestController
 @Validated
-@RequestMapping("/{municipalityId}/tariffs")
+@RequestMapping("/tariffs")
 @Tag(name = "Tariff", description = "Grid tariff operations")
 class TariffResource {
 
@@ -44,8 +43,7 @@ class TariffResource {
 		@ApiResponse(responseCode = "200", description = "All publicly available tariffs without any customer data.", useReturnTypeSchema = true),
 		@ApiResponse(responseCode = "400", description = "Bad Request", content = @Content(mediaType = APPLICATION_JSON_VALUE, schema = @Schema(implementation = ProblemDetails.class)))
 	})
-	ResponseEntity<TariffsResponse> getTariffs(
-		@Parameter(name = "municipalityId", description = "Municipality id", example = "2281") @PathVariable @ValidMunicipalityId final String municipalityId) {
+	ResponseEntity<TariffsResponse> getTariffs() {
 		return cached(tariffService.getTariffs());
 	}
 
@@ -56,7 +54,6 @@ class TariffResource {
 		@ApiResponse(responseCode = "404", description = "Not Found", content = @Content(mediaType = APPLICATION_JSON_VALUE, schema = @Schema(implementation = ProblemDetails.class)))
 	})
 	ResponseEntity<TariffResponse> getTariffById(
-		@Parameter(name = "municipalityId", description = "Municipality id", example = "2281") @PathVariable @ValidMunicipalityId final String municipalityId,
 		@Parameter(name = "id", description = "Unique identifier for a tariff", example = "90ca9717-5c08-52ee-988f-65a225067623") @PathVariable @ValidUuid final String id) {
 		return cached(tariffService.getTariff(id));
 	}
@@ -67,7 +64,6 @@ class TariffResource {
 		@ApiResponse(responseCode = "501", description = "Not Implemented", content = @Content(mediaType = APPLICATION_JSON_VALUE, schema = @Schema(implementation = ProblemDetails.class)))
 	})
 	ResponseEntity<TariffsSearchResponse> searchTariffs(
-		@Parameter(name = "municipalityId", description = "Municipality id", example = "2281") @PathVariable @ValidMunicipalityId final String municipalityId,
 		@RequestBody(required = false) final TariffsSearchRequest request) {
 		throw notImplemented();
 	}

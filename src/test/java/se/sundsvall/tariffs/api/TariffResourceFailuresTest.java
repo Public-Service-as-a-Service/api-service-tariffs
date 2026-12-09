@@ -16,7 +16,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.groups.Tuple.tuple;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
-import static org.springframework.http.HttpStatus.BAD_REQUEST;
 
 @AutoConfigureWebTestClient
 @SpringBootTest(classes = Application.class, webEnvironment = RANDOM_PORT)
@@ -30,25 +29,8 @@ class TariffResourceFailuresTest {
 	private WebTestClient webTestClient;
 
 	@Test
-	void getTariffsInvalidMunicipalityId() {
-		final var response = webTestClient.get().uri("/invalid/tariffs")
-			.exchange()
-			.expectStatus().isBadRequest()
-			.expectBody(ConstraintViolationProblem.class)
-			.returnResult()
-			.getResponseBody();
-
-		assertThat(response).isNotNull();
-		assertThat(response.getStatus()).isEqualTo(BAD_REQUEST);
-		assertThat(response.getViolations())
-			.extracting(Violation::field, Violation::message)
-			.containsExactly(tuple("getTariffs.municipalityId", "not a valid municipality ID"));
-		verifyNoInteractions(tariffServiceMock);
-	}
-
-	@Test
 	void getTariffByIdInvalidId() {
-		final var response = webTestClient.get().uri("/2281/tariffs/invalid")
+		final var response = webTestClient.get().uri("/tariffs/invalid")
 			.exchange()
 			.expectStatus().isBadRequest()
 			.expectBody(ConstraintViolationProblem.class)
@@ -59,22 +41,6 @@ class TariffResourceFailuresTest {
 		assertThat(response.getViolations())
 			.extracting(Violation::field, Violation::message)
 			.containsExactly(tuple("getTariffById.id", "not a valid UUID"));
-		verifyNoInteractions(tariffServiceMock);
-	}
-
-	@Test
-	void getInfoInvalidMunicipalityId() {
-		final var response = webTestClient.get().uri("/invalid/info")
-			.exchange()
-			.expectStatus().isBadRequest()
-			.expectBody(ConstraintViolationProblem.class)
-			.returnResult()
-			.getResponseBody();
-
-		assertThat(response).isNotNull();
-		assertThat(response.getViolations())
-			.extracting(Violation::field, Violation::message)
-			.containsExactly(tuple("getInfo.municipalityId", "not a valid municipality ID"));
 		verifyNoInteractions(tariffServiceMock);
 	}
 }

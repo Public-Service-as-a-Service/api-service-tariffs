@@ -2,5 +2,5 @@
 	"status": 501,
 	"title": "Not Implemented",
 	"detail": "The request method is not yet implemented on this server.",
-	"instance": "/2281/tariffs/search"
+	"instance": "/api/tariffs/search"
 }

@@ -33,7 +33,6 @@ import static org.springframework.http.MediaType.APPLICATION_JSON;
 @ActiveProfiles("junit")
 class TariffResourceTest {
 
-	private static final String BASE_PATH = "/2281";
 	private static final String TARIFF_ID = "90ca9717-5c08-52ee-988f-65a225067623";
 
 	@MockitoBean
@@ -47,7 +46,7 @@ class TariffResourceTest {
 		final var info = new InfoResponse("Grid Tariff API", "0.4.0", "0.4.0-r1", "2026-11-27T10:30:00+01:00", "Sundsvall Elnät AB", "Europe/Stockholm", null);
 		when(tariffServiceMock.getInfo()).thenReturn(info);
 
-		final var response = webTestClient.get().uri(BASE_PATH + "/info")
+		final var response = webTestClient.get().uri("/info")
 			.exchange()
 			.expectStatus().isOk()
 			.expectHeader().contentType(APPLICATION_JSON)
@@ -66,7 +65,7 @@ class TariffResourceTest {
 		final var tariffs = new TariffsResponse(List.of(createTariff()), List.of(createCalendarPattern()));
 		when(tariffServiceMock.getTariffs()).thenReturn(tariffs);
 
-		final var response = webTestClient.get().uri(BASE_PATH + "/tariffs")
+		final var response = webTestClient.get().uri("/tariffs")
 			.header("Origin", "https://example.com")
 			.exchange()
 			.expectStatus().isOk()
@@ -86,7 +85,7 @@ class TariffResourceTest {
 		final var tariff = new TariffResponse(createTariff(), List.of(createCalendarPattern()));
 		when(tariffServiceMock.getTariff(TARIFF_ID)).thenReturn(tariff);
 
-		final var response = webTestClient.get().uri(BASE_PATH + "/tariffs/" + TARIFF_ID)
+		final var response = webTestClient.get().uri("/tariffs/" + TARIFF_ID)
 			.exchange()
 			.expectStatus().isOk()
 			.expectHeader().contentType(APPLICATION_JSON)
@@ -103,7 +102,7 @@ class TariffResourceTest {
 	void getTariffByIdNotFound() {
 		when(tariffServiceMock.getTariff(TARIFF_ID)).thenThrow(new TariffApiException(NOT_FOUND, "No tariff with id '%s' could be found.".formatted(TARIFF_ID)));
 
-		final var response = webTestClient.get().uri(BASE_PATH + "/tariffs/" + TARIFF_ID)
+		final var response = webTestClient.get().uri("/tariffs/" + TARIFF_ID)
 			.exchange()
 			.expectStatus().isNotFound()
 			.expectHeader().contentType(APPLICATION_JSON)
@@ -111,12 +110,12 @@ class TariffResourceTest {
 			.returnResult()
 			.getResponseBody();
 
-		assertThat(response).isEqualTo(new ProblemDetails(404, "Not Found", "No tariff with id '%s' could be found.".formatted(TARIFF_ID), BASE_PATH + "/tariffs/" + TARIFF_ID));
+		assertThat(response).isEqualTo(new ProblemDetails(404, "Not Found", "No tariff with id '%s' could be found.".formatted(TARIFF_ID), "/api/tariffs/" + TARIFF_ID));
 	}
 
 	@Test
 	void searchTariffsIsNotImplemented() {
-		final var response = webTestClient.post().uri(BASE_PATH + "/tariffs/search")
+		final var response = webTestClient.post().uri("/tariffs/search")
 			.contentType(APPLICATION_JSON)
 			.bodyValue("{\"meteringPointIds\":[\"735999109000000006\"]}")
 			.exchange()
@@ -126,13 +125,13 @@ class TariffResourceTest {
 			.returnResult()
 			.getResponseBody();
 
-		assertThat(response).isEqualTo(new ProblemDetails(501, "Not Implemented", "The request method is not yet implemented on this server.", BASE_PATH + "/tariffs/search"));
+		assertThat(response).isEqualTo(new ProblemDetails(501, "Not Implemented", "The request method is not yet implemented on this server.", "/api/tariffs/search"));
 		verifyNoInteractions(tariffServiceMock);
 	}
 
 	@Test
 	void getPricesIsNotImplemented() {
-		final var response = webTestClient.get().uri(BASE_PATH + "/prices?product=natavgift.effekt.lsp")
+		final var response = webTestClient.get().uri("/prices?product=natavgift.effekt.lsp")
 			.exchange()
 			.expectStatus().isEqualTo(501)
 			.expectHeader().contentType(APPLICATION_JSON)
@@ -140,7 +139,7 @@ class TariffResourceTest {
 			.returnResult()
 			.getResponseBody();
 
-		assertThat(response).isEqualTo(new ProblemDetails(501, "Not Implemented", "The request method is not yet implemented on this server.", BASE_PATH + "/prices"));
+		assertThat(response).isEqualTo(new ProblemDetails(501, "Not Implemented", "The request method is not yet implemented on this server.", "/api/prices"));
 		verifyNoInteractions(tariffServiceMock);
 	}
 
